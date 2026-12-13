@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Project — Ligo Interiors</title>
+<meta name="description" content="A Ligo Interiors project — full details, design moves and gallery." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f4f0e7; --cream-2:#ece6d9; --paper:#faf7f1;
+    --ink:#2a2926; --ink-2:#55524c; --muted:#8a857b; --line:#d9d2c3;
+    --gold:#b8902f; --gold-2:#d9a640; --gold-soft:#efe1bd;
+    --dark:#2b2a27; --dark-2:#23221f;
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Raleway", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:99px}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--muted)}
+  em.gold{font-style:italic;color:var(--gold)}
+  section{padding:110px 0}
+  section[id]{scroll-margin-top:100px}
+  h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.015em;margin-top:18px}
+  .btn-dark{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:13px 24px;font-weight:600;font-size:13.5px;transition:.25s}
+  .btn-dark:hover{background:var(--gold)}
+  .btn-dark .arr{transition:transform .25s}
+  .btn-dark:hover .arr{transform:translateX(4px)}
+  .btn-outline{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:9px 20px;transition:.25s}
+  .btn-outline:hover{background:var(--ink);color:var(--cream)}
+
+  /* ---------- Header (same as home) ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,240,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto;display:block;filter:brightness(0);transition:filter .4s}
+  .nav-links{display:flex;gap:34px}
+  .nav-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:6px 0;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .burger{display:none;width:36px;height:36px;position:relative}
+  .burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:.3s}
+  .burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}
+  .menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+  .menu-open .burger span:nth-child(2){top:18px;transform:rotate(-45deg)}
+  .ruler{position:relative;height:34px;border-top:1px solid var(--line)}
+  .ruler .ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 100%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);background-size:calc(100%/9) 7px, calc(100%/45) 4px;background-repeat:repeat-x}
+  .ruler .nums{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .ruler .meta{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+  .ruler .meta b{color:var(--gold);font-weight:500}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+
+  /* ---------- Project hero ---------- */
+  .phero{position:relative;height:min(82vh,820px);min-height:480px;overflow:hidden;background:#3b342b;color:#fff}
+  .phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;will-change:transform}
+  .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.35) 0%,rgba(20,18,15,0) 30%,rgba(20,18,15,.15) 55%,rgba(20,18,15,.78) 100%)}
+  .phero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:26px;padding-bottom:40px}
+  .back{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:rgba(244,240,231,.92);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:9.5px;transition:.25s}
+  .back:hover{background:var(--ink);color:var(--cream)}
+  .phero .kind{color:#f0dcae}
+  .phero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,112px);line-height:.98;letter-spacing:-.025em;margin:10px 0 18px}
+  .phero .metarow{display:flex;gap:26px;flex-wrap:wrap;color:#efe6d3;font-size:9.5px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
+
+  /* ---------- Specification ---------- */
+  #spec{padding:60px 0 0}
+  .spec{border:1px solid var(--line);background:var(--paper);border-radius:4px}
+  .spec .hd{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);color:var(--muted)}
+  .spec .hd b{color:var(--gold);font-weight:500}
+  .spec dl{display:grid;grid-template-columns:repeat(3,1fr)}
+  .spec dl div{padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .spec dl div:nth-child(3n){border-right:0}
+  .spec dt{color:var(--muted);font-size:9.5px}
+  .spec dd{font-family:var(--serif);font-size:18px;margin-top:4px}
+
+  /* ---------- Story + design moves ---------- */
+  #about{padding:70px 0}
+  .pstory{display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:start}
+  .pstory .lead{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.28;letter-spacing:-.01em}
+  .pstory .body p{color:var(--ink-2);margin-top:18px;max-width:62ch}
+  .moves{position:sticky;top:130px}
+  .moves h4{color:var(--muted);margin-bottom:12px}
+  .moves ol{list-style:none;display:grid;gap:8px}
+  .moves li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:13px 14px;font-size:13.5px;color:var(--ink-2);transition:border-color .25s, transform .25s}
+  .moves li:hover{border-color:var(--gold);transform:translateX(4px)}
+  .moves li b{flex:none;width:22px;height:22px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--mono);font-size:9px;font-weight:500}
+
+  /* ---------- Before / after ---------- */
+  #ba{padding:30px 0 70px}
+  .ba-wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:end}
+  .ba-wrap h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.1;margin:12px 0 10px}
+  .ba-wrap p{color:var(--muted);font-size:14px}
+  .ba{position:relative;aspect-ratio:16/8.5;border-radius:4px;overflow:hidden;background:#5b4d3c;user-select:none;touch-action:pan-y}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ba .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+  .ba .before.drawn{filter:grayscale(1) contrast(1.55) brightness(1.18) sepia(.18)}
+  .ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.3);pointer-events:none}
+  .ba .knob{position:absolute;top:50%;left:var(--x,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none}
+  .ba .lb{position:absolute;bottom:14px;background:rgba(42,41,38,.75);color:#fff;padding:5px 10px;border-radius:999px;font-size:9px;pointer-events:none}
+  .ba .lb.l{left:14px}.ba .lb.r{right:14px}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+  /* ---------- Gallery ---------- */
+  #spaces{border-top:1px solid var(--line);padding:70px 0 90px}
+  .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:30px}
+  .gal figure{position:relative;overflow:hidden;border-radius:4px;background:linear-gradient(150deg,#c9bba0,#5b4d3c);cursor:zoom-in}
+  .gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .gal figure:hover img{transform:scale(1.05)}
+  .gal figure .n{position:absolute;left:10px;top:10px;background:rgba(42,41,38,.6);color:#fff;padding:3px 7px;border-radius:3px;font-size:8.5px}
+  .gal .s6{grid-column:span 6;height:min(62vw,600px)}
+  .gal .s4{grid-column:span 4;height:420px}
+  .gal .s3{grid-column:span 3;height:440px}
+  .gal .s2{grid-column:span 2;height:360px}
+  .gal .s2t{grid-column:span 2;height:420px}
+
+  /* ---------- Lightbox ---------- */
+  .lb-ov{position:fixed;inset:0;z-index:100;background:rgba(20,18,15,.94);display:none;align-items:center;justify-content:center}
+  .lb-ov.open{display:flex}
+  .lb-ov img{max-width:90vw;max-height:84vh;object-fit:contain;border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lb-ov button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:18px;transition:.2s}
+  .lb-ov button:hover{background:#fff;color:var(--ink)}
+  .lb-ov .x{top:22px;right:22px}
+  .lb-ov .pv{left:22px;top:50%;margin-top:-24px}
+  .lb-ov .nx{right:22px;top:50%;margin-top:-24px}
+  .lb-ov .ct{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#d8d1c2;font-size:10px}
+
+  /* ---------- Next project ---------- */
+  .nextp{border-top:1px solid var(--line);padding:60px 0 110px}
+  .nextp a.card{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:end;padding-top:14px}
+  .nextp .mono{color:var(--muted)}
+  .nextp h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,84px);line-height:1;letter-spacing:-.02em;transition:color .3s}
+  .nextp a.card:hover h2{color:var(--gold)}
+  .nextp .thumb{aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:linear-gradient(150deg,#c9bba0,#5b4d3c)}
+  .nextp .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+  .nextp a.card:hover .thumb img{transform:scale(1.06)}
+  .nextp .all{display:inline-block;margin-top:30px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line)}
+  .nextp .all:hover{color:var(--gold);border-color:var(--gold)}
+  .missing{padding:160px 0;text-align:center}
+  .missing h1{font-family:var(--serif);font-weight:400;font-size:48px;margin:14px 0 20px}
+
+  /* ---------- CTA band + footer ---------- */
+  .band{padding:0 0 110px}
+  .band-box{border:1px solid var(--line);background:var(--cream-2);border-radius:6px;padding:34px 36px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .band-box p{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);line-height:1.3}
+  .band-box a.l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  footer{background:var(--dark-2);color:#d8d1c2;padding:110px 0 36px}
+  .foot-logo{display:inline-block;margin-bottom:0}
+  .foot-logo img{height:64px;width:auto;display:block}
+  .wordmark{font-family:var(--serif);font-size:clamp(64px,11vw,150px);line-height:.95;letter-spacing:-.03em;color:var(--cream)}
+  .foot-tag{margin-top:16px;max-width:48ch;color:#a9a294}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+  .foot-grid h5{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8f897d;margin-bottom:16px}
+  .foot-grid ul{list-style:none;display:grid;gap:8px;font-size:14px}
+  .foot-grid a:hover{color:var(--gold-2)}
+  .foot-grid .gold-l{color:var(--gold-2)}
+  .foot-grid address{font-style:normal;font-size:14px;line-height:1.7;color:#bdb6a8}
+  .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#8f897d}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .pstory,.ba-wrap{grid-template-columns:1fr;gap:30px}
+    .moves{position:static}
+    .spec dl{grid-template-columns:1fr 1fr}
+    .spec dl div:nth-child(3n){border-right:1px solid var(--line)}
+    .spec dl div:nth-child(2n){border-right:0}
+    .nextp a.card{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .menu-open .nav-links{transform:none}
+    .burger{display:block}
+    .nav .btn-outline{display:none}
+    .ruler .nums span:nth-child(even){visibility:hidden}
+    .gal{grid-template-columns:1fr 1fr;gap:8px}
+    .gal .s6,.gal .s4,.gal .s3{grid-column:span 2;height:260px}
+    .gal .s2,.gal .s2t{grid-column:span 1;height:220px}
+    .ba{aspect-ratio:4/3.4}
+    .lb-ov .pv,.lb-ov .nx{top:auto;bottom:16px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="outstory.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="btn-outline">Get Free Quote</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="wrap">
+    <div class="ruler">
+      <div class="ticks"></div>
+      <div class="nums"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span><span>27</span></div>
+      <div class="meta"><span>Scale 1:50 · Scroll depth</span><b id="depth">0.00 M</b></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<main id="project">
+  <!-- Hero -->
+  <section class="phero" id="phero">
+    <img id="pCover" alt="" />
+    <div class="wrap">
+      <a class="back mono" href="index.html#works">← Back to the work</a>
+      <div>
+        <div class="mono kind" id="pKind"></div>
+        <h1 id="pTitle"></h1>
+        <div class="metarow mono" id="pMeta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specification -->
+  <section id="spec">
+    <div class="wrap">
+      <div class="spec rv">
+        <div class="hd mono"><span>Specification</span><b id="pCode"></b></div>
+        <dl id="pSpec"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story + design moves -->
+  <section id="about">
+    <div class="wrap pstory">
+      <div class="rv">
+        <p class="lead" id="pLead"></p>
+        <div class="body" id="pBody"></div>
+      </div>
+      <aside class="moves rv">
+        <h4 class="mono">Design moves</h4>
+        <ol id="pMoves"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Before / after -->
+  <section id="ba">
+    <div class="wrap ba-wrap">
+      <div class="rv">
+        <div class="mono eyebrow">Transformation</div>
+        <h2>Before &amp; <em class="gold">after.</em></h2>
+        <p>Drag the handle to reveal the change.</p>
+      </div>
+      <div class="ba rv" id="baBox">
+        <img id="baAfter" alt="" />
+        <img id="baBefore" class="before" alt="" />
+        <div class="bar"></div><div class="knob">⇆</div>
+        <span class="lb l mono" id="baL">Before</span><span class="lb r mono">After</span>
+        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare before and after" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="spaces">
+    <div class="wrap">
+      <div class="mono eyebrow rv">The Spaces</div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
+  <!-- Next project -->
+  <section class="nextp">
+    <div class="wrap">
+      <a class="card" id="nextLink" href="#">
+        <div><div class="mono">Next project</div><h2 id="nextTitle"></h2></div>
+        <div class="thumb"><img id="nextImg" alt="" /></div>
+      </a>
+      <a class="all" href="index.html#works">All projects →</a>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div class="lb-ov" id="lb" role="dialog" aria-modal="true" aria-label="Project photo">
+  <img id="lbImg" alt="" />
+  <button class="x" id="lbX" aria-label="Close">✕</button>
+  <button class="pv" id="lbP" aria-label="Previous">←</button>
+  <button class="nx" id="lbN" aria-label="Next">→</button>
+  <div class="ct mono" id="lbC"></div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
+    <a href="contact.html" class="btn-outline" style="display:inline-block;margin-top:26px;border-color:var(--cream);color:var(--cream)">Get a Quote</a>
+    <div class="foot-grid">
+      <div>
+        <h5>Studio</h5>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+      </div>
+      <div>
+        <h5>Home</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="outstory.html">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#works">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="index.html#services">All Services</a></li>
+          <li><a href="index.html#services">Modular Kitchen Design</a></li>
+          <li><a href="index.html#services">Full Home Interiors</a></li>
+          <li><a href="index.html#services">Luxury Bedroom Design</a></li>
+          <li><a href="index.html#services">Wardrobe Design</a></li>
+          <li><a href="index.html#works">Client Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a class="gold-l" href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></li>
+          <li><a href="tel:+919108001595">+91 91080 01595</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base mono">
+      <span>© 2026 Ligo Interiors. All rights reserved.</span>
+      <span>Designed with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="projects.js"></script>
+<script>
+// Mobile menu
+const body = document.body;
+document.getElementById('burger').onclick = () => body.classList.toggle('menu-open');
+
+// Ruler: scroll depth
+const depthEl = document.getElementById('depth'), progEl = document.getElementById('progress');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  progEl.style.width = (p*100) + '%';
+  depthEl.textContent = (p*27).toFixed(2) + ' M';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+
+// ===== Project page: build from projects.js using ?p=<slug> =====
+(function(){
+  const $ = id => document.getElementById(id);
+  const slug = new URLSearchParams(location.search).get('p');
+  const list = window.LIGO_PROJECTS || [];
+  const idx = Math.max(0, list.findIndex(p => p.slug === slug));
+  const P = list.find(p => p.slug === slug);
+  if (!P){
+    $('project').innerHTML = `<section class="missing"><div class="wrap"><div class="mono" style="color:var(--muted)">Project</div><h1>We couldn’t find that project.</h1><a class="btn-dark" href="index.html#works">See all projects <span class="arr">→</span></a></div></section>`;
+    return;
+  }
+  const Z = LIGO_ZONES.find(z => z.id === P.zone) || {name:'', key:'P'};
+  const pad = n => String(n).padStart(2,'0');
+  const zoneIdx = list.filter(p => p.zone === P.zone).indexOf(P) + 1;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  document.title = `${P.title} — Ligo Interiors`;
+  // Hero
+  $('pCover').src = LIGO_IMG(P.cover, 2000); $('pCover').alt = `${P.title} — ${P.style}`;
+  $('pKind').textContent = `${Z.name} · ${P.style}`;
+  $('pTitle').textContent = P.title;
+  $('pMeta').innerHTML = [P.location, P.status, P.area, `${pad(P.gallery.length)} images`].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
+  // Spec
+  $('pCode').textContent = `${Z.key}-${pad(zoneIdx)}`;
+  const spec = [['Location',P.location],['Status',P.status],['Type',`${Z.name} · ${P.style}`],['Area',P.area],['Style',P.style],['Team',P.team]].filter(([,v]) => v);
+  $('pSpec').innerHTML = spec.map(([k,v]) => `<div><dt class="mono">${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  // Story
+  $('pLead').textContent = P.lead;
+  $('pBody').innerHTML = (P.body || []).map(t => `<p>${esc(t)}</p>`).join('');
+  $('pMoves').innerHTML = (P.moves || []).map((t,i) => `<li><b>${pad(i+1)}</b><span>${esc(t)}</span></li>`).join('');
+
+  // Before / after
+  $('baAfter').src = LIGO_IMG(P.cover, 1600);
+  if (P.before){ $('baBefore').src = LIGO_IMG(P.before, 1600); }
+  else { $('baBefore').src = LIGO_IMG(P.cover, 1600); $('baBefore').classList.add('drawn'); $('baL').textContent = 'Design'; }
+  const box = $('baBox'), range = $('baRange');
+  const setX = v => box.style.setProperty('--x', v + '%');
+  range.addEventListener('input', () => setX(range.value)); setX(50);
+
+  // Gallery (rhythm: full, half+half, three, wide+narrow …)
+  const pattern = ['s6','s3','s3','s2','s2','s2','s4','s2t'];
+  $('gal').innerHTML = P.gallery.map((g,i) => `
+    <figure class="${pattern[i % pattern.length]} rv" data-i="${i}">
+      <img src="${LIGO_IMG(g, i % pattern.length === 0 ? 1800 : 1000)}" alt="${esc(P.title)} — image ${i+1}" loading="lazy" onerror="this.remove()">
+      <span class="n mono">${pad(i+1)}</span>
+    </figure>`).join('');
+
+  // Lightbox
+  let cur = 0;
+  const lb = $('lb'), lbImg = $('lbImg');
+  const show = i => { cur = (i + P.gallery.length) % P.gallery.length; lbImg.src = LIGO_IMG(P.gallery[cur], 2000); lbImg.alt = `${P.title} — image ${cur+1}`; $('lbC').textContent = `${pad(cur+1)} / ${pad(P.gallery.length)}`; };
+  const open = i => { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('lbX').focus(); };
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+  $('gal').addEventListener('click', e => { const f = e.target.closest('figure'); if (f) open(+f.dataset.i); });
+  $('lbX').onclick = close; $('lbP').onclick = () => show(cur-1); $('lbN').onclick = () => show(cur+1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur-1); if (e.key === 'ArrowRight') show(cur+1); });
+
+  // Next project
+  const N = list[(idx + 1) % list.length];
+  $('nextLink').href = `project.html?p=${N.slug}`;
+  $('nextTitle').textContent = N.title;
+  $('nextImg').src = LIGO_IMG(N.cover, 800); $('nextImg').alt = N.title;
+
+  // Hero: gentle zoom-out on scroll
+  const cov = $('pCover');
+  addEventListener('scroll', () => { const k = Math.min(scrollY / innerHeight, 1); cov.style.transform = `scale(${1.08 - k*.08}) translateY(${k*40}px)`; }, {passive:true});
+  cov.style.transform = 'scale(1.08)';
+
+  // reveal for generated items
+  document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

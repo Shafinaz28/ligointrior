@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact — Ligo Interiors, Jayanagar, Bengaluru</title>
+<meta name="description" content="Contact Ligo Interiors in Jayanagar, Bengaluru — get a free quote for villas, large residences, vacation homes and boutique spaces." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f4f0e7; --cream-2:#ece6d9; --paper:#faf7f1;
+    --ink:#2a2926; --ink-2:#55524c; --muted:#8a857b; --line:#d9d2c3;
+    --gold:#b8902f; --gold-2:#d9a640; --gold-soft:#efe1bd;
+    --dark:#2b2a27; --dark-2:#23221f;
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Raleway", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:99px}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--muted)}
+  em.gold{font-style:italic;color:var(--gold)}
+  section{padding:110px 0}
+  section[id]{scroll-margin-top:100px}
+  h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.015em;margin-top:18px}
+  .btn-dark{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:13px 24px;font-weight:600;font-size:13.5px;transition:.25s}
+  .btn-dark:hover{background:var(--gold)}
+  .btn-dark .arr{transition:transform .25s}
+  .btn-dark:hover .arr{transform:translateX(4px)}
+  .btn-outline{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:9px 20px;transition:.25s}
+  .btn-outline:hover{background:var(--ink);color:var(--cream)}
+
+  /* ---------- Header (same as home) ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,240,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto;display:block;filter:brightness(0);transition:filter .4s}
+  .nav-links{display:flex;gap:34px}
+  .nav-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:6px 0;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .burger{display:none;width:36px;height:36px;position:relative}
+  .burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:.3s}
+  .burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}
+  .menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+  .menu-open .burger span:nth-child(2){top:18px;transform:rotate(-45deg)}
+  .ruler{position:relative;height:34px;border-top:1px solid var(--line)}
+  .ruler .ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 100%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);background-size:calc(100%/9) 7px, calc(100%/45) 4px;background-repeat:repeat-x}
+  .ruler .nums{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .ruler .meta{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+  .ruler .meta b{color:var(--gold);font-weight:500}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+
+  /* ---------- Contact intro ---------- */
+  .intro{padding:80px 0 60px;border-bottom:1px solid var(--line)}
+  .intro .crumb{color:var(--muted)}
+  .intro .crumb a:hover{color:var(--gold)}
+  .intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.025em;margin:22px 0 18px;max-width:14ch}
+  .intro-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .intro .lede{color:var(--ink-2);max-width:50ch;font-size:15.5px}
+  .quick{display:flex;gap:12px;flex-wrap:wrap}
+  .quick a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:999px;padding:11px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+  .quick a:hover{background:var(--ink);color:var(--cream)}
+  .quick a.wa{border-color:var(--gold);color:var(--gold)}
+  .quick a.wa:hover{background:var(--gold);color:#fff}
+
+  /* ---------- Details + form ---------- */
+  #write{padding-top:80px}
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+  .cards{display:grid;gap:14px;position:sticky;top:130px}
+  .ccard{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:20px 20px;transition:transform .3s, box-shadow .3s, border-color .3s}
+  a.ccard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,41,38,.07);border-color:var(--gold)}
+  .ccard .ic{flex:none;width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+  .ccard .ic svg{width:17px;height:17px}
+  .ccard .k{color:var(--muted);font-size:9.5px}
+  .ccard .v{font-family:var(--serif);font-size:19px;line-height:1.35;margin-top:3px;word-break:break-word}
+  .ccard .v.sm{font-size:15.5px;line-height:1.5}
+  .ccard .go{margin-left:auto;align-self:center;color:var(--gold);font-family:var(--mono);font-size:14px;transition:transform .25s}
+  a.ccard:hover .go{transform:translateX(4px)}
+
+  .form-card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:34px 34px 30px}
+  .form-card h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.1;margin:14px 0 6px}
+  .form-card .sub{color:var(--ink-2);font-size:14px;margin-bottom:26px}
+  .steps-mini{display:flex;gap:6px;margin-bottom:24px}
+  .steps-mini span{flex:1;height:3px;background:var(--line);border-radius:2px;transition:background .3s}
+  .steps-mini span.on{background:var(--gold)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  .field label,.field .lb{color:var(--muted)}
+  .field input,.field select,.field textarea{font:inherit;font-size:15px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--ink);outline:none;transition:border .2s;border-radius:0}
+  .field textarea{resize:vertical;min-height:100px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+  .field input:invalid:not(:placeholder-shown){border-color:#b5573e}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{cursor:pointer}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);transition:.2s}
+  .chips label:hover span{border-color:var(--ink)}
+  .chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+  .form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:4px;padding-top:20px;border-top:1px dashed var(--line)}
+  .form-foot small{color:var(--muted);font-size:12.5px;max-width:34ch}
+  .sent{display:none;grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:4px;padding:14px 16px;font-size:14px}
+  .sent.show{display:block}
+
+  /* ---------- Map ---------- */
+  #visit{padding-top:40px}
+  .visit{display:grid;grid-template-columns:1fr 2fr;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper)}
+  .visit .info{padding:34px 30px;display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
+  .visit h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15}
+  .visit address{font-style:normal;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+  .visit .info .btn-dark{align-self:flex-start;margin-top:auto}
+  .map{position:relative;min-height:420px;background:var(--cream-2)}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) sepia(.18) contrast(.95)}
+  .map .pinlbl{position:absolute;left:16px;top:16px;z-index:2;background:var(--ink);color:var(--cream);padding:6px 12px;border-radius:999px;font-size:9px;pointer-events:none}
+
+  /* ---------- What happens next ---------- */
+  #next{border-top:1px solid var(--line);margin-top:110px}
+  .next{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--ink)}
+  .nstep{position:relative;padding:28px 24px 30px 0;border-right:1px solid var(--line)}
+  .nstep+.nstep{padding-left:24px}
+  .nstep:last-child{border-right:0}
+  .nstep::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1px solid var(--ink)}
+  .nstep+.nstep::before{left:24px}
+  .nstep:hover::before{background:var(--gold);border-color:var(--gold)}
+  .nstep .num{font-family:var(--serif);font-size:44px;color:var(--gold);line-height:1}
+  .nstep h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:16px 0 10px}
+  .nstep p{color:var(--ink-2);font-size:14px}
+
+  /* ---------- FAQ ---------- */
+  #faq{padding-top:40px}
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+  .faq{border-top:1px solid var(--ink)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font-family:var(--serif);font-size:20px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:14px;color:var(--gold);transition:.25s}
+  .faq details[open] summary .pm{background:var(--ink);border-color:var(--ink);color:var(--gold-2)}
+  .faq details p{padding:0 50px 24px 0;color:var(--ink-2)}
+
+  /* ---------- CTA band + footer ---------- */
+  .band{padding:0 0 110px}
+  .band-box{border:1px solid var(--line);background:var(--cream-2);border-radius:6px;padding:34px 36px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .band-box p{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);line-height:1.3}
+  .band-box a.l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  footer{background:var(--dark-2);color:#d8d1c2;padding:110px 0 36px}
+  .foot-logo{display:inline-block;margin-bottom:0}
+  .foot-logo img{height:64px;width:auto;display:block}
+  .wordmark{font-family:var(--serif);font-size:clamp(64px,11vw,150px);line-height:.95;letter-spacing:-.03em;color:var(--cream)}
+  .foot-tag{margin-top:16px;max-width:48ch;color:#a9a294}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+  .foot-grid h5{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8f897d;margin-bottom:16px}
+  .foot-grid ul{list-style:none;display:grid;gap:8px;font-size:14px}
+  .foot-grid a:hover{color:var(--gold-2)}
+  .foot-grid .gold-l{color:var(--gold-2)}
+  .foot-grid address{font-style:normal;font-size:14px;line-height:1.7;color:#bdb6a8}
+  .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#8f897d}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .contact-grid,.faq-grid,.visit{grid-template-columns:1fr;gap:36px}
+    .visit{gap:0}
+    .visit .info{border-right:0;border-bottom:1px solid var(--line)}
+    .cards{position:static}
+    .next{grid-template-columns:1fr}
+    .nstep,.nstep+.nstep{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .nstep::before,.nstep+.nstep::before{left:0}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    section{padding:70px 0}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .menu-open .nav-links{transform:none}
+    .burger{display:block}
+    .nav .btn-outline{display:none}
+    .ruler .nums span:nth-child(even){visibility:hidden}
+    form{grid-template-columns:1fr}
+    .form-card{padding:26px 20px}
+    .map{min-height:320px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="outstory.html">Our Story</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <a href="#write" class="btn-outline">Get Free Quote</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="wrap">
+    <div class="ruler">
+      <div class="ticks"></div>
+      <div class="nums"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span><span>27</span></div>
+      <div class="meta"><span>Scale 1:50 · Scroll depth</span><b id="depth">0.00 M</b></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= CONTACT INTRO ================= -->
+<section class="intro">
+  <div class="wrap">
+    <div class="mono crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Contact</div>
+    <h1>Let’s talk about <em class="gold">your home.</em></h1>
+    <div class="intro-row">
+      <p class="lede">Tell us about your villa, residence, vacation home or boutique space. After a consult we share a clear range for design, furniture, and execution — so you can decide before drawings go to site.</p>
+      <div class="quick">
+        <a href="tel:+919108001595">Call +91 91080 01595</a>
+        <a class="wa" href="https://wa.me/919108001595" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DETAILS + FORM ================= -->
+<section id="write">
+  <div class="wrap contact-grid">
+    <div class="cards rv">
+      <a class="ccard" href="mailto:ligointerior@gmail.com">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></div>
+        <div><div class="mono k">Email</div><div class="v">ligointerior@gmail.com</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="ccard" href="tel:+919108001595">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
+        <div><div class="mono k">Phone</div><div class="v">+91 91080 01595</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=484%2C+19th+Main+Rd%2C+4th+T+Block+East%2C+Pattabhirama+Nagar%2C+Jayanagar%2C+Bengaluru+560041" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div><div class="mono k">Studio · Jayanagar</div><div class="v sm">484, 19th Main Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041</div></div>
+        <span class="go">→</span>
+      </a>
+      <div class="ccard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+        <div><div class="mono k">We work on</div><div class="v sm">New build villas · Large residences (3BHK &amp; above) · Luxury vacation homes · Boutique hospitality · Boutique retail</div></div>
+      </div>
+    </div>
+
+    <div class="form-card rv">
+      <div class="mono eyebrow">Get Free Quote</div>
+      <h2>Start a <em class="gold">project inquiry.</em></h2>
+      <p class="sub">A few details help us come back with the right next step.</p>
+      <div class="steps-mini" id="progressMini"><span></span><span></span><span></span><span></span></div>
+      <form id="quoteForm" novalidate>
+        <div class="field"><label class="mono" for="fName">Name *</label><input id="fName" required placeholder=" " autocomplete="name" /></div>
+        <div class="field"><label class="mono" for="fPhone">Phone *</label><input id="fPhone" type="tel" required placeholder=" " pattern="[0-9+ ()-]{8,}" autocomplete="tel" /></div>
+        <div class="field full"><label class="mono" for="fEmail">Email</label><input id="fEmail" type="email" placeholder=" " autocomplete="email" /></div>
+        <div class="field full">
+          <span class="mono lb">Project type</span>
+          <div class="chips">
+            <label><input type="radio" name="ptype" value="New build villa" checked><span>New build villa</span></label>
+            <label><input type="radio" name="ptype" value="Large residence (3BHK+)"><span>Large residence 3BHK+</span></label>
+            <label><input type="radio" name="ptype" value="Luxury vacation home"><span>Vacation home</span></label>
+            <label><input type="radio" name="ptype" value="Boutique hospitality"><span>Hospitality</span></label>
+            <label><input type="radio" name="ptype" value="Boutique retail"><span>Retail</span></label>
+          </div>
+        </div>
+        <div class="field full">
+          <span class="mono lb">Spaces (choose any)</span>
+          <div class="chips">
+            <label><input type="checkbox" name="rooms" value="Full home"><span>Full home</span></label>
+            <label><input type="checkbox" name="rooms" value="Modular kitchen"><span>Kitchen</span></label>
+            <label><input type="checkbox" name="rooms" value="Living room"><span>Living room</span></label>
+            <label><input type="checkbox" name="rooms" value="Bedroom"><span>Bedroom</span></label>
+            <label><input type="checkbox" name="rooms" value="Wardrobe"><span>Wardrobe</span></label>
+            <label><input type="checkbox" name="rooms" value="TV unit"><span>TV unit</span></label>
+            <label><input type="checkbox" name="rooms" value="Dining"><span>Dining</span></label>
+          </div>
+        </div>
+        <div class="field"><label class="mono" for="fLoc">Project location</label><input id="fLoc" placeholder=" " /></div>
+        <div class="field"><label class="mono" for="fWhen">When do you want to start?</label>
+          <select id="fWhen"><option>Not sure yet</option><option>Immediately</option><option>In 1–3 months</option><option>In 3–6 months</option><option>Later</option></select>
+        </div>
+        <div class="field full"><label class="mono" for="fMsg">Tell us about the space</label><textarea id="fMsg" placeholder="Size, rooms, style you like, anything else…"></textarea></div>
+        <div class="sent" id="sent">Your email app should open with the inquiry filled in — just press send. If it doesn’t, email us at <a href="mailto:ligointerior@gmail.com"><u>ligointerior@gmail.com</u></a>.</div>
+        <div class="form-foot">
+          <small>Sends via your email app to ligointerior@gmail.com. We never share your details.</small>
+          <button type="submit" class="btn-dark">Send inquiry <span class="arr">→</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT / MAP ================= -->
+<section id="visit">
+  <div class="wrap">
+    <div class="visit rv">
+      <div class="info">
+        <div class="mono eyebrow">Visit the Studio</div>
+        <h3>Jayanagar, <em class="gold">Bengaluru.</em></h3>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+        <a class="btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=484%2C+19th+Main+Rd%2C+4th+T+Block+East%2C+Jayanagar%2C+Bengaluru+560041" target="_blank" rel="noopener">Get directions <span class="arr">→</span></a>
+      </div>
+      <div class="map">
+        <span class="pinlbl mono">Ligo Interiors · Studio</span>
+        <iframe title="Map to the Ligo Interiors studio in Jayanagar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=484%2C+19th+Main+Rd%2C+4th+T+Block+East%2C+Pattabhirama+Nagar%2C+Jayanagar%2C+Bengaluru+560041&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
+    <a href="#write" class="btn-outline" style="display:inline-block;margin-top:26px;border-color:var(--cream);color:var(--cream)">Get a Quote</a>
+    <div class="foot-grid">
+      <div>
+        <h5>Studio</h5>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+      </div>
+      <div>
+        <h5>Home</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="outstory.html">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#works">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="index.html#services">All Services</a></li>
+          <li><a href="index.html#services">Modular Kitchen Design</a></li>
+          <li><a href="index.html#services">Full Home Interiors</a></li>
+          <li><a href="index.html#services">Luxury Bedroom Design</a></li>
+          <li><a href="index.html#services">Wardrobe Design</a></li>
+          <li><a href="index.html#works">Client Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a class="gold-l" href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></li>
+          <li><a href="tel:+919108001595">+91 91080 01595</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base mono">
+      <span>© 2026 Ligo Interiors. All rights reserved.</span>
+      <span>Designed with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const body = document.body;
+document.getElementById('burger').onclick = () => body.classList.toggle('menu-open');
+
+// Ruler: scroll depth
+const depthEl = document.getElementById('depth'), progEl = document.getElementById('progress');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  progEl.style.width = (p*100) + '%';
+  depthEl.textContent = (p*27).toFixed(2) + ' M';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Inquiry form: progress bar + mailto
+(function(){
+  const form = document.getElementById('quoteForm');
+  const bars = [...document.querySelectorAll('#progressMini span')];
+  const $ = id => document.getElementById(id);
+  function progress(){
+    const done = [$('fName').value.trim(), $('fPhone').value.trim(),
+      form.querySelector('input[name=rooms]:checked') ? 'x' : '', $('fMsg').value.trim()].filter(Boolean).length;
+    bars.forEach((b,i) => b.classList.toggle('on', i < done));
+  }
+  form.addEventListener('input', progress);
+  form.addEventListener('change', progress);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('fName'), phone = $('fPhone');
+    for (const el of [name, phone]) { if (!el.checkValidity() || !el.value.trim()) { el.focus(); el.style.borderColor = '#b5573e'; return; } el.style.borderColor = ''; }
+    const type = form.querySelector('input[name=ptype]:checked').value;
+    const rooms = [...form.querySelectorAll('input[name=rooms]:checked')].map(i => i.value).join(', ') || '—';
+    const body = `Name: ${name.value.trim()}\nPhone: ${phone.value.trim()}\nEmail: ${$('fEmail').value.trim() || '—'}\nProject type: ${type}\nSpaces: ${rooms}\nLocation: ${$('fLoc').value.trim() || '—'}\nStart: ${$('fWhen').value}\n\n${$('fMsg').value.trim()}`;
+    location.href = `mailto:ligointerior@gmail.com?subject=${encodeURIComponent('Project inquiry — ' + type)}&body=${encodeURIComponent(body)}`;
+    $('sent').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ligo Interiors — Luxury Interior Design Studio, Jayanagar, Bengaluru</title>
+<meta name="description" content="Ligo Interiors designs new-build villas, large residences and experiential homes in Bengaluru — full-scope interior design and execution from vision to completion." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Raleway:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f4f0e7;
+    --cream-2:#ece6d9;
+    --paper:#faf7f1;
+    --ink:#2a2926;
+    --ink-2:#55524c;
+    --muted:#8a857b;
+    --line:#d9d2c3;
+    --gold:#b8902f;
+    --gold-2:#d9a640;
+    --gold-soft:#efe1bd;
+    --dark:#2b2a27;
+    --dark-2:#23221f;
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Raleway", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--muted)}
+  .serif{font-family:var(--serif);font-weight:400}
+  em.gold{font-style:italic;color:var(--gold)}
+  .gold-t{color:var(--gold)}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,240,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .4s, border-color .4s, backdrop-filter .4s}
+  section[id]{scroll-margin-top:100px}
+  /* over the hero: transparent */
+  header.h-clear{background:transparent;backdrop-filter:none;border-bottom-color:transparent}
+  header.h-clear .ruler{border-top-color:rgba(138,133,123,.35)}
+  /* once inside the (darker) room: light text */
+  header .logo, header .nav-links a, header .btn-outline, header .ruler .nums, header .ruler .meta span{transition:color .4s, border-color .4s, background .4s}
+  header.h-dark .logo, header.h-dark .btn-outline, header.h-dark .ruler .nums, header.h-dark .ruler .meta span{color:#f6efe2}
+  header.h-dark .logo img{filter:none}
+  header.h-dark .btn-outline{border-color:#f6efe2}
+  header.h-dark .btn-outline:hover{background:#f6efe2;color:var(--ink)}
+  header.h-dark .burger span{background:#f6efe2}
+  header.h-dark .ruler .ticks{filter:brightness(2.2)}
+  @media (min-width:761px){
+    header.h-dark .nav-links a{color:#f6efe2}
+    header.h-dark .nav-links a:hover, header.h-dark .nav-links a.active{color:var(--gold-2)}
+  }
+  .menu-open header, header.menu-open{background:var(--cream)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto;display:block;filter:brightness(0);transition:filter .4s}
+  .nav-links{display:flex;gap:34px}
+  .nav-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:6px 0;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .btn-outline{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:9px 20px;transition:.25s}
+  .btn-outline:hover{background:var(--ink);color:var(--cream)}
+  .burger{display:none;width:36px;height:36px;position:relative}
+  .burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:.3s}
+  .burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}
+  .menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+  .menu-open .burger span:nth-child(2){top:18px;transform:rotate(-45deg)}
+
+  /* scale ruler */
+  .ruler{position:relative;height:34px;border-top:1px solid var(--line)}
+  .ruler .ticks{position:absolute;inset:0;background-image:
+      repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 100%),
+      repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);
+      background-size:calc(100%/9) 7px, calc(100%/45) 4px;background-repeat:repeat-x;background-position:0 0,0 0;opacity:.9}
+  .ruler .nums{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .ruler .meta{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+  .ruler .meta b{color:var(--gold);font-weight:500}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+
+  /* ---------- Hero intro: walk into the house (pure SVG) ---------- */
+  .intro{position:relative;height:340vh;padding:0 !important;background:var(--cream)}
+  .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+  .stage .layer{position:absolute;inset:0}
+  .ext{background:linear-gradient(180deg,#f7f2e8 0%,#f1e9d9 55%,#ebe1cc 100%);will-change:transform}
+  .ext::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(184,144,47,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(184,144,47,.07) 1px,transparent 1px);background-size:44px 44px}
+  .ext .sun{position:absolute;right:16vw;top:16vh;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,166,64,.35),rgba(217,166,64,0) 70%)}
+  .ext .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh}
+  .house{position:absolute;right:3vw;bottom:4vh;width:min(56vw,860px);height:auto;overflow:visible}
+  .int{clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
+  .int svg{width:100%;height:100%;display:block;transform-origin:50% 55%}
+  .int::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(30,26,20,0) 45%,rgba(30,26,20,.55) 100%),radial-gradient(ellipse at 50% 45%,rgba(255,220,160,0) 40%,rgba(30,26,20,.35) 100%)}
+  .intro-copy{position:absolute;z-index:3}
+  .intro-copy.a{left:max(32px,calc((100vw - var(--wrap))/2 + 32px));top:50%;transform:translateY(-40%);max-width:min(560px,40vw)}
+  .intro-copy.a h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 24px}
+  .intro-copy.a p{color:var(--ink-2);font-size:15.5px;max-width:440px}
+  .intro-copy.a .acts{display:flex;align-items:center;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .intro-copy.b{left:0;right:0;bottom:12vh;text-align:center;color:#f6efe2;padding:0 24px;opacity:0;pointer-events:none}
+  .intro-copy.b h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,68px);line-height:1.05;margin-top:12px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .intro-copy.b .mono{color:#f0dcae}
+  .intro-copy.b p{margin:12px auto 0;max-width:46ch;color:#eee3cf}
+  .scroll-cue{position:absolute;z-index:3;left:50%;bottom:3.5vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted)}
+  .scroll-cue i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+  @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+  .stage .rooms{position:absolute;z-index:3;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;color:#f0dcae;opacity:0}
+  .stage .rooms span{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+  .stage .rooms span::after{content:"";width:18px;height:1px;background:currentColor}
+  .house .glow{animation:flicker 5s ease-in-out infinite}
+  @keyframes flicker{0%,100%{opacity:1}50%{opacity:.86}}
+  @media (max-width:860px){
+    .intro{height:280vh}
+    .intro-copy.a{left:20px;right:20px;top:110px;transform:none;max-width:none}
+    .intro-copy.a h1{font-size:clamp(34px,9vw,48px);margin:14px 0 14px}
+    .intro-copy.a p{font-size:14px}
+    .intro-copy.a .acts{margin-top:18px}
+    .house{right:50%;transform:translateX(50%);width:118vw;bottom:2vh}
+    .stage .rooms{display:none}
+    .ext .sun{right:6vw;top:auto;bottom:30vh}
+  }
+  @media (max-width:860px) and (max-height:760px){ .intro-copy.a p{display:none} }
+  @media (prefers-reduced-motion:reduce){ .intro{height:100vh} }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:110px 0 90px;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     linear-gradient(90deg,rgba(244,240,231,.97) 0%,rgba(244,240,231,.9) 45%,rgba(244,240,231,.72) 100%),
+     url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1800&q=70&auto=format&fit=crop") center/cover;z-index:-1}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:1.04;letter-spacing:-.02em;margin:26px 0 34px;max-width:15ch}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .hero p{max-width:440px;color:var(--ink-2);font-size:15.5px}
+  .hero-cta{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .btn-dark{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:13px 24px;font-weight:600;font-size:13.5px;transition:.25s}
+  .btn-dark:hover{background:var(--gold)}
+  .btn-dark .arr{transition:transform .25s}
+  .btn-dark:hover .arr{transform:translateX(4px)}
+  .link-mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid transparent}
+  .link-mono:hover{color:var(--gold);border-color:var(--gold)}
+
+  section{padding:110px 0}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.015em;margin-top:18px}
+  .sec-head .sub{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px;margin-top:10px}
+
+  /* ---------- Story ---------- */
+  .story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+  .story-copy p{color:var(--ink-2);margin-top:22px;max-width:52ch}
+  .story-copy p.lead{font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--ink)}
+  .frame{position:relative;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#cbbfa6,#8d7b5d);aspect-ratio:4/5}
+  .frame img{width:100%;height:100%;object-fit:cover}
+  .frame .tag{position:absolute;left:16px;top:16px;background:rgba(42,41,38,.55);color:#fff;padding:4px 8px;border-radius:3px;backdrop-filter:blur(4px)}
+  .frame .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .spec-row{display:flex;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .spec-row div{min-width:120px}
+  .spec-row .k{color:var(--muted)}
+  .spec-row .v{font-family:var(--serif);font-size:18px;margin-top:4px}
+
+  /* ---------- Masterplan / What we do ---------- */
+  #what{border-top:1px solid var(--line)}
+  .mp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .mp-hint{display:flex;gap:10px;align-items:flex-start;max-width:260px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.06em;line-height:1.6}
+  .mp-hint i{width:8px;height:8px;border-radius:50%;background:var(--gold-2);margin-top:4px;flex:none;box-shadow:0 0 0 4px var(--gold-soft)}
+  .plan{position:relative;margin-top:34px;border:1px solid var(--line);border-radius:8px;background:
+     linear-gradient(var(--paper),var(--paper)) padding-box;overflow:hidden}
+  .plan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--cream-2) 1px,transparent 1px),linear-gradient(90deg,var(--cream-2) 1px,transparent 1px);background-size:28px 28px;opacity:.55}
+  .plan svg{position:relative;display:block;width:100%;height:auto}
+  .plan .b{transition:opacity .35s, transform .35s;cursor:pointer}
+  .plan.dim .b{opacity:.28}
+  .plan.dim .b.on{opacity:1}
+  .plan .b.on{transform:translateY(-4px)}
+  .zone-card{position:absolute;right:18px;top:18px;width:290px;background:rgba(250,247,241,.96);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(42,41,38,.08)}
+  .zone-card .z{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--gold);color:var(--gold);border-radius:3px;font-family:var(--mono);font-size:10px;margin-right:8px}
+  .zone-card h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 6px}
+  .zone-card p{font-size:13.5px;color:var(--ink-2)}
+  .legend{display:flex;justify-content:flex-end;gap:22px;margin-top:16px;flex-wrap:wrap}
+  .legend button{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  .legend button:hover,.legend button.on{color:var(--gold)}
+  .legend i{width:8px;height:8px;border-radius:50%}
+
+  /* ---------- Works by zone (scroll through Residential → Commercial → …) ---------- */
+  #works{padding:40px 0 60px;background-image:radial-gradient(rgba(138,133,123,.22) 1px,transparent 1px);background-size:22px 22px}
+  .works-bar{position:sticky;top:99px;z-index:20;background:rgba(244,240,231,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .works-bar .wrap{display:flex;align-items:center;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+  .works-bar .wrap::-webkit-scrollbar{display:none}
+  .wpill{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:8px 14px;border-radius:999px;transition:color .25s, background .25s;position:relative}
+  .wpill sup{font-size:8.5px;margin-left:5px;opacity:.6;vertical-align:baseline}
+  .wpill:hover{color:var(--ink)}
+  .wpill.on{background:var(--ink);color:var(--cream);font-weight:500}
+  .wpill.here:not(.on){color:var(--gold)}
+  .wpill.here:not(.on)::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+  .wzone{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:48px;padding:56px 0;border-bottom:1px solid var(--line)}
+  .wzone:last-child{border-bottom:0}
+  .wzone[hidden]{display:none}
+  .wz-info{position:sticky;top:180px;align-self:start}
+  .wz-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:6px 10px 6px 8px;background:var(--paper)}
+  .wz-badge b{font-family:var(--serif);font-weight:400;font-size:20px;color:#b5573e;line-height:1}
+  .wz-badge span{color:var(--muted)}
+  .wz-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);text-transform:uppercase;letter-spacing:.01em;margin:18px 0 8px}
+  .wz-info .d{color:var(--ink-2);font-size:14px;max-width:30ch}
+  .wz-info .c{margin-top:14px;color:var(--muted);font-size:9.5px}
+  .wz-info .c i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+  .wz-scale{position:relative;margin-top:26px;height:24px}
+  .wz-scale .ln{position:absolute;left:0;right:0;top:11px;height:1px;background:var(--ink-2);opacity:.5}
+  .wz-scale .ln::before,.wz-scale .ln::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:var(--ink-2)}
+  .wz-scale .ln::before{left:0}.wz-scale .ln::after{right:0}
+  .wz-scale .lbl{position:absolute;left:34%;top:4px;background:var(--cream);padding:0 8px;color:var(--muted);font-size:8.5px}
+  .wz-scale .dot{position:absolute;top:4px;left:0;width:15px;height:15px;margin-left:-7px;border-radius:50%;border:1px solid var(--ink);background:var(--cream);display:grid;place-items:center;transition:left .15s linear}
+  .wz-scale .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:#b5573e}
+  .wz-scale .xy{position:absolute;right:0;top:-10px;color:var(--muted);font-size:8.5px}
+  .wz-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .wcard{display:block;color:inherit;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:1/1.06;background:linear-gradient(150deg,#c9bba0,#5b4d3c)}
+  .wcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .wcard:hover img{transform:scale(1.05)}
+  .wcard .view{position:absolute;z-index:2;right:12px;top:10px;background:var(--cream);color:var(--ink);padding:5px 10px;border-radius:999px;font-size:8.5px;opacity:0;transform:translateY(-4px);transition:.3s}
+  .wcard:hover .view{opacity:1;transform:none}
+  .wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,transparent 25%,transparent 58%,rgba(0,0,0,.7) 100%)}
+  .wcard .tag{position:absolute;z-index:2;left:10px;top:10px;background:rgba(42,41,38,.6);color:#fff;padding:3px 7px;border-radius:3px;font-size:8.5px}
+  .wcard .info{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;color:#fff}
+  .wcard h4{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.1}
+  .wcard .meta{margin-top:6px;font-size:8.5px;opacity:.85}
+  .wz-empty{grid-column:1/-1;border:1px solid var(--line);background:var(--cream-2);border-radius:6px;padding:34px 32px}
+  .wz-empty .mono{color:var(--gold)}
+  .wz-empty p{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.35;margin:10px 0 22px;max-width:44ch}
+  @media (max-width:860px){
+    .wzone{grid-template-columns:1fr;gap:26px;padding:44px 0}
+    .wz-info{position:static}
+    .wz-cards{grid-template-columns:1fr}
+  }
+
+  /* ---------- Core offering ---------- */
+  #services{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .offer-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;margin-top:20px}
+  .offer-intro p{color:var(--ink-2);margin-top:22px;max-width:44ch}
+  .offer-intro .frame{aspect-ratio:5/4;margin-top:34px}
+  .scope{list-style:none;border-top:1px solid var(--ink)}
+  .scope li{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;gap:10px;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .3s, background .3s}
+  .scope li:hover{padding-left:12px;background:linear-gradient(90deg,var(--gold-soft),transparent 70%)}
+  .scope .n{font-family:var(--mono);font-size:11px;color:var(--gold)}
+  .scope .t{font-family:var(--serif);font-size:22px}
+  .scope .c{color:var(--muted)}
+  .contact-note{margin-top:28px;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border:1px dashed var(--gold);border-radius:6px;background:rgba(239,225,189,.25)}
+  .contact-note .dot{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold-2);display:grid;place-items:center;flex:none;font-family:var(--serif);font-size:16px}
+  .contact-note p{font-size:14.5px;color:var(--ink-2)}
+
+  /* ---------- Process ---------- */
+  .process{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;border-top:1px solid var(--ink)}
+  .step{position:relative;padding:30px 22px 34px 0;border-right:1px solid var(--line)}
+  .step+.step{padding-left:22px}
+  .step:last-child{border-right:0}
+  .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1px solid var(--ink)}
+  .step+.step::before{left:22px}
+  .step:hover::before{background:var(--gold);border-color:var(--gold)}
+  .step .num{font-family:var(--serif);font-size:46px;color:var(--gold);line-height:1}
+  .step h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin:18px 0 12px}
+  .step p{font-size:13.5px;color:var(--ink-2)}
+  .process-foot{margin-top:34px;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:17px}
+
+  /* ---------- Portfolio ---------- */
+  #portfolio{border-top:1px solid var(--line)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .pill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink-2);transition:.2s;background:var(--paper)}
+  .pill:hover{border-color:var(--ink)}
+  .pill.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .pill sup{font-size:9px;margin-left:4px;vertical-align:baseline;opacity:.7}
+  .zone{margin-top:70px}
+  .zone[hidden]{display:none}
+  .zone-badge{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .zone-badge b{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--gold);color:var(--gold);border-radius:3px;font-weight:500}
+  .zone h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,40px);letter-spacing:.01em;text-transform:uppercase;margin:14px 0 4px}
+  .zone .desc{color:var(--muted);font-size:14.5px}
+  .zone .count{color:var(--gold);margin-top:6px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+  .card{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(150deg,#b9a98a,#4b4135);transition:transform .45s ease, box-shadow .45s}
+  .card[hidden]{display:none}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .card:hover{box-shadow:0 22px 50px rgba(42,41,38,.18)}
+  .card:hover img{transform:scale(1.05)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,transparent 30%,transparent 55%,rgba(0,0,0,.72) 100%)}
+  .card .tag{position:absolute;z-index:2;left:16px;top:16px;background:rgba(42,41,38,.55);color:#fff;padding:4px 8px;border-radius:3px;backdrop-filter:blur(4px)}
+  .card .info{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;color:#fff}
+  .card h4{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+  .card .meta{margin-top:8px;font-size:9.5px;opacity:.85}
+  .invite{margin-top:70px;border:1px solid var(--line);background:var(--cream-2);border-radius:6px;padding:34px 36px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .invite .mono{color:var(--gold)}
+  .invite p{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.35;margin-top:10px;max-width:40ch}
+
+  /* ---------- Stats (dark) ---------- */
+  .dark{background:var(--dark);color:var(--cream);padding:0}
+  .dark .top{text-align:center;padding:100px 0 60px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .dark .top .mono{color:#9d978a}
+  .dark h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,58px);margin:16px 0 12px;letter-spacing:-.01em}
+  .dark .top p{color:#b4ad9f}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{text-align:center;padding:56px 18px 64px;border-right:1px solid rgba(255,255,255,.1)}
+  .stat:last-child{border-right:0}
+  .stat .v{font-family:var(--serif);font-size:clamp(48px,5.4vw,72px);color:var(--gold-2);line-height:1}
+  .stat .k{margin-top:16px;color:#b4ad9f}
+  .traits{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:0 0 80px}
+  .traits span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d8d1c2}
+  .traits span::before{content:"◆";color:var(--gold-2);margin-right:8px;font-size:8px}
+
+  /* ---------- Testimonials ---------- */
+  .quote-band{padding:60px 0}
+  .quote-box{border:1px solid var(--line);background:var(--cream-2);border-radius:6px;padding:34px 36px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+  .quote-box blockquote{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);line-height:1.35;min-height:2.7em;transition:opacity .35s}
+  .quote-box cite{display:block;margin-top:14px;font-style:normal;color:var(--gold)}
+  .q-ctrl{display:flex;gap:10px}
+  .q-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);font-size:16px;transition:.2s}
+  .q-ctrl button:hover{background:var(--ink);color:var(--cream)}
+
+  /* ---------- FAQ ---------- */
+  #faq{padding-top:60px}
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+  .faq-grid .btn-dark{margin-top:30px}
+  .faq{border-top:1px solid var(--ink)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;font-family:var(--serif);font-size:21px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:14px;color:var(--gold);transition:.25s}
+  .faq details[open] summary .pm{background:var(--ink);border-color:var(--ink);color:var(--gold-2)}
+  .faq details p{padding:0 50px 26px 0;color:var(--ink-2)}
+
+  /* ---------- Inquiry ---------- */
+  #inquiry{background:var(--paper);border-top:1px solid var(--line)}
+  .inq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+  .inq-info p{color:var(--ink-2);margin-top:20px;max-width:42ch}
+  .inq-info dl{margin-top:34px;display:grid;gap:18px}
+  .inq-info dt{color:var(--muted)}
+  .inq-info dd{font-family:var(--serif);font-size:18px;margin-top:3px}
+  .inq-info dd a:hover{color:var(--gold)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;align-content:start}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  .field label{color:var(--muted)}
+  .field input,.field select,.field textarea{font:inherit;font-size:15px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--ink);outline:none;transition:border .2s;border-radius:0}
+  .field textarea{resize:vertical;min-height:90px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{cursor:pointer}
+  .chips input{display:none}
+  .chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);transition:.2s}
+  .chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
+  .form-foot small{color:var(--muted);font-size:12.5px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--dark-2);color:#d8d1c2;padding:110px 0 36px}
+  .foot-logo{display:inline-block;margin-bottom:0}
+  .foot-logo img{height:64px;width:auto;display:block}
+  .wordmark{font-family:var(--serif);font-size:clamp(64px,11vw,150px);line-height:.95;letter-spacing:-.03em;color:var(--cream)}
+  .foot-tag{margin-top:16px;max-width:48ch;color:#a9a294}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+  .foot-grid h5{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8f897d;margin-bottom:16px}
+  .foot-grid ul{list-style:none;display:grid;gap:8px;font-size:14px}
+  .foot-grid a:hover{color:var(--gold-2)}
+  .foot-grid .gold-l{color:var(--gold-2)}
+  .foot-grid address{font-style:normal;font-size:14px;line-height:1.7;color:#bdb6a8}
+  .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#8f897d}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .story-grid,.offer-grid,.faq-grid,.inq-grid{grid-template-columns:1fr;gap:44px}
+    .process{grid-template-columns:1fr 1fr}
+    .step,.step+.step{padding:30px 20px 30px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .step::before,.step+.step::before{left:0}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .zone-card{position:static;width:auto;margin:0 14px 14px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    section{padding:80px 0}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .menu-open .nav-links{transform:none}
+    .burger{display:block}
+    .nav .btn-outline{display:none}
+    .hero{padding:80px 0 70px}
+    .hero-cta{align-items:flex-start}
+    .cards{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    .quote-box{grid-template-columns:1fr}
+    .ruler .nums span:nth-child(even){visibility:hidden}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" class="active">Home</a>
+      <a href="outstory.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="btn-outline">Get Free Quote</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="wrap">
+    <div class="ruler">
+      <div class="ticks"></div>
+      <div class="nums"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span><span>27</span></div>
+      <div class="meta"><span>Scale 1:50 · Scroll depth</span><b id="depth">0.00 M</b></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO: STEP INSIDE (scroll animation) ================= -->
+<section class="intro" id="intro" aria-label="Ligo Interiors — step inside">
+  <div class="stage">
+
+    <!-- Exterior: illustrated house -->
+    <div class="layer ext" id="ext">
+      <div class="sun"></div>
+      <svg class="hills" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 250 C 220 190 420 220 640 200 S 1100 150 1300 190 S 1520 220 1600 200 V400 H0Z" fill="#e4dac4"/>
+        <path d="M0 320 C 300 290 600 310 900 296 S 1400 280 1600 300 V400 H0Z" fill="#dcd1b8"/>
+        <rect y="372" width="1600" height="28" fill="#d6cab0"/>
+      </svg>
+
+      <svg class="house" id="house" viewBox="0 0 800 580" aria-label="A modern home with a glowing front door">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbe3ad"/><stop offset="1" stop-color="#e4a64b"/>
+          </linearGradient>
+          <linearGradient id="glassDim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9dfdc"/><stop offset="1" stop-color="#aab6b4"/>
+          </linearGradient>
+          <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#f0b452"/>
+          </linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f6c66a" stop-opacity=".55"/><stop offset="1" stop-color="#f6c66a" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="slats" width="9" height="10" patternUnits="userSpaceOnUse">
+            <rect width="9" height="10" fill="#b48a5a"/><rect width="2" height="10" fill="#9c744a"/>
+          </pattern>
+        </defs>
+        <g stroke="#5f594f" stroke-width="1.4" stroke-linejoin="round">
+          <!-- shadow on ground -->
+          <ellipse cx="400" cy="532" rx="380" ry="14" fill="rgba(60,50,35,.12)" stroke="none"/>
+
+          <!-- LEFT volume with gold pitched roof -->
+          <rect x="70" y="300" width="230" height="226" fill="#fbf8f2"/>
+          <polygon points="56,304 185,188 314,304" fill="#d9a640"/>
+          <polygon points="185,188 314,304 300,304 185,202" fill="#c48f2c" stroke="none"/>
+          <circle cx="185" cy="258" r="19" fill="url(#glass)" class="glow"/>
+          <line x1="166" y1="258" x2="204" y2="258"/><line x1="185" y1="239" x2="185" y2="277"/>
+          <rect x="100" y="352" width="170" height="134" fill="url(#glass)" class="glow"/>
+          <line x1="157" y1="352" x2="157" y2="486"/><line x1="213" y1="352" x2="213" y2="486"/>
+          <line x1="100" y1="420" x2="270" y2="420"/>
+          <!-- pendant silhouette inside -->
+          <line x1="185" y1="352" x2="185" y2="380" stroke-width="1"/><path d="M175 388 a10 8 0 0 1 20 0z" fill="#5f594f" stroke="none"/>
+          <rect x="94" y="486" width="182" height="6" fill="#e9e1d1"/>
+
+          <!-- CENTER volume (two storey, entrance) -->
+          <rect x="300" y="150" width="220" height="376" fill="#f6f1e7"/>
+          <rect x="300" y="150" width="34" height="376" fill="url(#slats)"/>
+          <rect x="486" y="150" width="34" height="376" fill="url(#slats)"/>
+          <rect x="286" y="136" width="248" height="16" fill="#2b2a27"/>
+          <!-- upper glass -->
+          <rect x="350" y="180" width="120" height="150" fill="url(#glass)" class="glow"/>
+          <line x1="390" y1="180" x2="390" y2="330"/><line x1="430" y1="180" x2="430" y2="330"/>
+          <line x1="350" y1="262" x2="470" y2="262"/>
+          <!-- balcony rail -->
+          <rect x="342" y="330" width="136" height="6" fill="#2b2a27"/>
+          <g stroke-width="1"><line x1="350" y1="336" x2="350" y2="358"/><line x1="470" y1="336" x2="470" y2="358"/><line x1="342" y1="358" x2="478" y2="358" stroke-width="2"/></g>
+          <!-- canopy -->
+          <rect x="358" y="388" width="104" height="8" fill="#2b2a27"/>
+          <!-- door halo + arched door -->
+          <ellipse cx="410" cy="470" rx="90" ry="80" fill="url(#halo)" stroke="none" class="glow"/>
+          <path d="M378 526 V448 A32 32 0 0 1 442 448 V526 Z" fill="#c9a35e" stroke="#2b2a27" stroke-width="3"/>
+          <path id="door" d="M382 526 V448 A28 28 0 0 1 438 448 V526 Z" fill="url(#doorGlow)" stroke="none"/>
+          <!-- sconces -->
+          <circle cx="362" cy="440" r="4" fill="#ffd98c" stroke="none"/><circle cx="362" cy="440" r="11" fill="url(#halo)" stroke="none"/>
+          <circle cx="458" cy="440" r="4" fill="#ffd98c" stroke="none"/><circle cx="458" cy="440" r="11" fill="url(#halo)" stroke="none"/>
+
+          <!-- RIGHT volume -->
+          <rect x="520" y="262" width="214" height="264" fill="#fbf8f2"/>
+          <rect x="508" y="250" width="238" height="14" fill="#2b2a27"/>
+          <rect x="548" y="296" width="160" height="48" fill="url(#glassDim)"/>
+          <line x1="601" y1="296" x2="601" y2="344"/><line x1="655" y1="296" x2="655" y2="344"/>
+          <rect x="548" y="380" width="160" height="114" fill="url(#glass)" class="glow"/>
+          <line x1="588" y1="380" x2="588" y2="494"/><line x1="628" y1="380" x2="628" y2="494"/><line x1="668" y1="380" x2="668" y2="494"/>
+          <!-- sofa silhouette -->
+          <path d="M600 494 v-22 h70 v22" fill="none" stroke-width="1"/>
+          <rect x="542" y="494" width="172" height="6" fill="#e9e1d1"/>
+          <!-- planter box on roof -->
+          <rect x="560" y="238" width="60" height="12" fill="#b48a5a"/>
+        </g>
+
+        <!-- steps & path -->
+        <g stroke="#7d766a" stroke-width="1">
+          <rect x="366" y="526" width="88" height="7" fill="#efe8da"/>
+          <rect x="356" y="533" width="108" height="7" fill="#e7dfcd"/>
+          <polygon points="368,540 452,540 500,580 320,580" fill="#ece4d3"/>
+        </g>
+
+        <!-- greenery -->
+        <g stroke="#6f8a5c" stroke-width="1">
+          <circle cx="44" cy="420" r="46" fill="#a9bf8f"/><circle cx="20" cy="460" r="30" fill="#9db384"/>
+          <circle cx="62" cy="380" r="28" fill="#bcd0a3"/>
+          <rect x="40" y="460" width="7" height="68" fill="#8a7a5f" stroke="none"/>
+          <circle cx="770" cy="438" r="38" fill="#a9bf8f"/><circle cx="790" cy="410" r="24" fill="#bcd0a3"/>
+          <rect x="767" y="470" width="6" height="58" fill="#8a7a5f" stroke="none"/>
+          <ellipse cx="330" cy="522" rx="26" ry="14" fill="#9db384"/><ellipse cx="490" cy="522" rx="26" ry="14" fill="#9db384"/>
+          <ellipse cx="120" cy="524" rx="40" ry="12" fill="#a9bf8f"/><ellipse cx="640" cy="524" rx="50" ry="12" fill="#a9bf8f"/>
+          <path d="M600 238 q8 -22 14 0 M572 238 q6 -18 12 0" fill="#9db384"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Interior: illustrated living room (revealed through the door) -->
+    <div class="layer int" id="int" aria-hidden="true">
+      <svg id="room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8946a"/><stop offset="1" stop-color="#8f6d47"/></linearGradient>
+          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ebdc"/><stop offset="1" stop-color="#e6dbc6"/></linearGradient>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9a0"/><stop offset=".6" stop-color="#f1c27a"/><stop offset="1" stop-color="#b9c79c"/></linearGradient>
+          <radialGradient id="lampG" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- ceiling, walls, floor -->
+        <polygon points="0,0 1600,0 1180,190 420,190" fill="#e7ddca"/>
+        <polygon points="0,0 420,190 420,640 0,900" fill="#ebe2d1"/>
+        <polygon points="1600,0 1180,190 1180,640 1600,900" fill="#e2d6c0"/>
+        <rect x="420" y="190" width="760" height="450" fill="url(#wallG)"/>
+        <polygon points="0,900 1600,900 1180,640 420,640" fill="url(#floorG)"/>
+        <g stroke="#7f6040" stroke-width="1.2" opacity=".45">
+          <line x1="520" y1="640" x2="160" y2="900"/><line x1="620" y1="640" x2="420" y2="900"/><line x1="720" y1="640" x2="660" y2="900"/>
+          <line x1="800" y1="640" x2="800" y2="900"/><line x1="880" y1="640" x2="940" y2="900"/><line x1="980" y1="640" x2="1180" y2="900"/>
+          <line x1="1080" y1="640" x2="1440" y2="900"/>
+        </g>
+        <!-- cove light line -->
+        <polygon points="420,190 1180,190 1172,198 428,198" fill="#ffe2a6" opacity=".8"/>
+
+        <!-- back wall: arched window with garden view -->
+        <path d="M690 600 V330 A110 110 0 0 1 910 330 V600 Z" fill="url(#skyG)" stroke="#5a4a36" stroke-width="6"/>
+        <path d="M690 600 V330 A110 110 0 0 1 910 330 V600" fill="none" stroke="#c9a35e" stroke-width="2"/>
+        <line x1="800" y1="220" x2="800" y2="600" stroke="#5a4a36" stroke-width="3"/>
+        <line x1="690" y1="420" x2="910" y2="420" stroke="#5a4a36" stroke-width="3"/>
+        <ellipse cx="740" cy="560" rx="60" ry="40" fill="#8fae7a" opacity=".8"/><ellipse cx="870" cy="570" rx="70" ry="36" fill="#7e9a6a" opacity=".8"/>
+        <!-- wall panels -->
+        <g fill="none" stroke="#d6c9b0" stroke-width="2">
+          <rect x="460" y="240" width="190" height="360"/><rect x="950" y="240" width="190" height="360"/>
+        </g>
+        <!-- art frames -->
+        <rect x="495" y="300" width="120" height="150" fill="#f8f3ea" stroke="#2b2a27" stroke-width="4"/>
+        <path d="M515 420 q30 -70 55 -20 t35 -40" fill="none" stroke="#b8902f" stroke-width="3"/>
+        <rect x="985" y="300" width="120" height="150" fill="#f8f3ea" stroke="#2b2a27" stroke-width="4"/>
+        <circle cx="1045" cy="370" r="34" fill="#d9a640" opacity=".7"/>
+
+        <!-- right wall: built-in millwork shelves -->
+        <polygon points="1240,170 1460,80 1460,760 1240,690" fill="#a98458" stroke="#6b5132" stroke-width="2"/>
+        <g stroke="#6b5132" stroke-width="2" fill="#c29d6d">
+          <polygon points="1252,250 1448,180 1448,190 1252,260"/>
+          <polygon points="1252,360 1448,305 1448,315 1252,370"/>
+          <polygon points="1252,470 1448,430 1448,440 1252,480"/>
+        </g>
+        <g fill="#efe1bd" stroke="#6b5132" stroke-width="1.5">
+          <rect x="1280" y="215" width="20" height="40"/><rect x="1306" y="222" width="16" height="34"/>
+          <circle cx="1390" cy="285" r="18"/><rect x="1300" y="320" width="60" height="38"/>
+          <rect x="1400" y="400" width="24" height="40"/><path d="M1290 470 q20 -50 40 0z"/>
+        </g>
+        <polygon points="1252,560 1448,540 1448,760 1252,690" fill="#8f6d47" stroke="#6b5132" stroke-width="2"/>
+
+        <!-- left wall: console + plant -->
+        <polygon points="80,560 300,520 300,560 80,610" fill="#2b2a27"/>
+        <polygon points="100,610 120,605 120,700 100,720" fill="#2b2a27"/>
+        <polygon points="270,560 285,556 285,640 270,648" fill="#2b2a27"/>
+        <ellipse cx="170" cy="535" rx="22" ry="8" fill="#d9a640"/>
+        <rect x="155" y="470" width="30" height="66" fill="#efe1bd" stroke="#5a4a36"/>
+        <!-- big plant corner -->
+        <path d="M380 640 l14 -60 h52 l14 60z" fill="#efe1bd" stroke="#5a4a36" stroke-width="2"/>
+        <g fill="#7e9a6a" stroke="#5f7a4e" stroke-width="2">
+          <path d="M420 580 q-90 -60 -70 -170 q40 80 70 170z"/><path d="M420 580 q20 -120 90 -170 q-10 100 -90 170z"/>
+          <path d="M420 580 q-30 -110 -10 -220 q40 90 10 220z" fill="#8fae7a"/>
+        </g>
+
+        <!-- rug -->
+        <polygon points="470,670 1130,670 1330,860 270,860" fill="#efe5d2" stroke="#d6c4a2" stroke-width="3"/>
+        <polygon points="510,690 1090,690 1260,840 340,840" fill="none" stroke="#c9a35e" stroke-width="2" opacity=".7"/>
+
+        <!-- sofa -->
+        <g stroke="#6f6656" stroke-width="2">
+          <rect x="500" y="520" width="600" height="80" rx="26" fill="#efe8dc"/>
+          <rect x="470" y="560" width="70" height="120" rx="26" fill="#f4efe6"/>
+          <rect x="1060" y="560" width="70" height="120" rx="26" fill="#f4efe6"/>
+          <rect x="530" y="590" width="540" height="72" rx="18" fill="#f7f2ea"/>
+          <line x1="800" y1="594" x2="800" y2="660"/>
+          <rect x="560" y="540" width="90" height="62" rx="16" fill="#d9a640"/>
+          <rect x="950" y="540" width="90" height="62" rx="16" fill="#b8a586"/>
+          <rect x="520" y="676" width="12" height="20" fill="#2b2a27"/><rect x="1068" y="676" width="12" height="20" fill="#2b2a27"/>
+        </g>
+        <!-- coffee table -->
+        <ellipse cx="800" cy="770" rx="190" ry="34" fill="#8f6d47" stroke="#5a4a36" stroke-width="2"/>
+        <ellipse cx="800" cy="762" rx="190" ry="34" fill="#c29d6d" stroke="#5a4a36" stroke-width="2"/>
+        <rect x="740" y="730" width="70" height="12" fill="#efe1bd" stroke="#5a4a36"/>
+        <path d="M860 748 q10 -40 22 0z" fill="#7e9a6a"/>
+
+        <!-- pendant lamp -->
+        <line x1="800" y1="0" x2="800" y2="240" stroke="#2b2a27" stroke-width="2"/>
+        <ellipse cx="800" cy="330" rx="260" ry="220" fill="url(#lampG)"/>
+        <path d="M740 280 a60 40 0 0 1 120 0z" fill="#d9a640" stroke="#8c6a20" stroke-width="2"/>
+        <ellipse cx="800" cy="282" rx="22" ry="6" fill="#fff2cf"/>
+
+        <!-- floor lamp right -->
+        <line x1="1160" y1="700" x2="1160" y2="420" stroke="#2b2a27" stroke-width="4"/>
+        <path d="M1120 420 h80 l-18 -60 h-44z" fill="#efe1bd" stroke="#5a4a36" stroke-width="2"/>
+        <ellipse cx="1160" cy="430" rx="110" ry="80" fill="url(#lampG)"/>
+        <ellipse cx="1160" cy="702" rx="30" ry="6" fill="#2b2a27"/>
+      </svg>
+    </div>
+
+    <!-- Hero copy (fades as you walk in) -->
+    <div class="intro-copy a" id="copyA">
+      <div class="mono eyebrow">Interior Design Studio · Jayanagar, Bengaluru</div>
+      <h1>Luxury Interiors Shaped by <em class="gold">Clarity</em> and Intention</h1>
+      <p>We design new-build villas, large residences, and experiential homes for clients who value thoughtful planning, refined aesthetics, and a calm, structured process — from vision to completion.</p>
+      <div class="acts">
+        <a href="#inquiry" class="btn-dark">Start the conversation <span class="arr">→</span></a>
+        <a href="#what" class="link-mono">Walk the masterplan ↓</a>
+      </div>
+    </div>
+
+    <!-- Inside copy -->
+    <div class="intro-copy b" id="copyB">
+      <div class="mono">Welcome inside</div>
+      <h2>A quieter kind of <em style="font-style:italic;color:var(--gold-2)">luxury.</em></h2>
+      <p>Proportion, material, and a calm palette that lasts.</p>
+    </div>
+    <div class="rooms mono" id="rooms"><span>Living room</span><span>Kitchen</span><span>Dining</span><span>Bedroom</span><span>Wardrobe</span></div>
+    <div class="scroll-cue mono" id="cue">Scroll to step inside<i></i></div>
+  </div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section id="story">
+  <div class="wrap story-grid">
+    <div class="story-copy rv">
+      <div class="mono eyebrow">Our Story</div>
+      <div class="sec-head"><h2>A Quieter Kind of Luxury <em class="gold">for Real Homes.</em></h2></div>
+      <p class="lead">Ligo Interiors plans rooms for light, movement, and the way a house actually holds a day.</p>
+      <p>We start with how you live, then draw, price, and finish so the scheme you walk through is the one that gets built.</p>
+      <p>Kitchens, suites, living rooms, and full renovations are treated as one house — proportion, material, and a calm palette that lasts.</p>
+      <div class="spec-row">
+        <div><div class="mono k">Studio</div><div class="v">Jayanagar, Bengaluru</div></div>
+        <div><div class="mono k">Practice</div><div class="v">End-to-end interiors</div></div>
+        <div><div class="mono k">Craft</div><div class="v">Manual carpentry</div></div>
+      </div>
+    </div>
+    <figure class="frame rv">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1100&q=70&auto=format&fit=crop" alt="Warm living room with custom millwork" loading="lazy" onerror="this.remove()" />
+      <span class="tag mono">S-01</span>
+      <figcaption class="cap"><span class="mono">Warm living room · Custom millwork</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= WHAT WE DO / MASTERPLAN ================= -->
+<section id="what">
+  <div class="wrap">
+    <div class="mp-head">
+      <div class="sec-head rv">
+        <div class="mono eyebrow">What We Do · The Masterplan</div>
+        <h2>The Ligo Township.</h2>
+        <div class="sub">Five kinds of places, one calm process.</div>
+      </div>
+      <div class="mp-hint rv"><i></i><span>Hover or tap any district to see the kind of spaces we work on primarily.</span></div>
+    </div>
+
+    <div class="plan rv" id="plan">
+      <svg id="town" viewBox="0 0 1000 560" role="img" aria-label="Isometric township illustrating the five project types Ligo Interiors works on"></svg>
+      <div class="zone-card" id="zoneCard">
+        <div class="mono" style="color:var(--muted)"><span class="z" id="zcL">L</span><span id="zcZone">Studio · Centre</span></div>
+        <h4 id="zcTitle">Ligo Interiors Studio</h4>
+        <p id="zcText">Our Jayanagar studio sits at the centre of every project. Pick a district to explore what we build.</p>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<!-- ================= WORKS BY ZONE ================= -->
+<section id="works">
+  <div class="works-bar">
+    <div class="wrap" id="worksBar"></div>
+  </div>
+  <div class="wrap" id="worksZones"></div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="rv">
+      <div class="mono eyebrow">Our Process</div>
+      <div class="sec-head"><h2>From Vision <em class="gold">to Reality.</em></h2></div>
+    </div>
+    <div class="process rv">
+      <div class="step"><div class="num">01</div><h3>Discovery &amp;<br>Consultation</h3><p>We begin by understanding your lifestyle, preferences, and aspirations — then craft a design brief tailored to you.</p></div>
+      <div class="step"><div class="num">02</div><h3>Concept &amp;<br>Design</h3><p>Ideas become layouts, palettes, materials, and 3D visualizations so you can see the scheme before we build.</p></div>
+      <div class="step"><div class="num">03</div><h3>Personalization &amp;<br>Approval</h3><p>We refine furniture, finishes, and details with your feedback until every choice matches how you want to live.</p></div>
+      <div class="step"><div class="num">04</div><h3>Execution &amp;<br>Project Management</h3><p>Project managers and our in-house team run site work on a clear plan, with quality checks at every stage.</p></div>
+      <div class="step"><div class="num">05</div><h3>Handover &amp;<br>Beyond</h3><p>Your home is handed over ready to live in, with post-completion support so the finish stays as planned.</p></div>
+    </div>
+    <p class="process-foot rv">Our process makes us one of the best interior designers in Bangalore for living rooms, apartments, and residential projects.</p>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US (DARK) ================= -->
+<section class="dark" id="why">
+  <div class="wrap top">
+    <div class="mono">Why Choose Us · The studio in figures</div>
+    <h2>Measured by what we make.</h2>
+    <p>A Jayanagar practice that draws, makes and finishes in-house.</p>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="v" data-count="2">0</div><div class="mono k">Years of experience</div></div>
+      <div class="stat"><div class="v" data-count="5">0</div><div class="mono k">Stage process</div></div>
+      <div class="stat"><div class="v" data-count="7">0</div><div class="mono k">Services in-house</div></div>
+      <div class="stat"><div class="v" data-count="1">0</div><div class="mono k">Point of contact</div></div>
+    </div>
+    <div class="traits">
+      <span>Manual carpentry</span><span>Bespoke finishes</span><span>Jayanagar studio</span><span>End-to-end interiors</span><span>Personal attention</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="quote-band" id="clients">
+  <div class="wrap">
+    <div class="mono eyebrow" style="margin-bottom:18px">What Our Happy Clients Are Saying</div>
+    <div class="quote-box">
+      <div>
+        <blockquote id="qText"></blockquote>
+        <cite class="mono" id="qWho"></cite>
+      </div>
+      <div class="q-ctrl">
+        <button id="qPrev" aria-label="Previous">←</button>
+        <button id="qNext" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv">
+      <div class="mono eyebrow">FAQ</div>
+      <div class="sec-head"><h2>Frequently Asked <em class="gold">Questions.</em></h2></div>
+      <a href="#inquiry" class="btn-dark">Ask a Question <span class="arr">→</span></a>
+    </div>
+    <div class="faq rv">
+      <details open>
+        <summary>How much does interior design cost? <span class="pm">+</span></summary>
+        <p>It depends on the rooms and the level of joinery. After a consult we share a clear range for design, furniture, and execution so you can decide before drawings go to site.</p>
+      </details>
+      <details>
+        <summary>How long does a project take? <span class="pm">+</span></summary>
+        <p>Timelines depend on the size of the home and the scope of work. Once the brief is set, we share a clear schedule for design, approvals and site work, and our project managers keep it on track.</p>
+      </details>
+      <details>
+        <summary>Do you personally recommend furniture? <span class="pm">+</span></summary>
+        <p>Yes. We design custom furniture and guide every furniture and finish choice with you during personalization, so each piece suits the way you want to live.</p>
+      </details>
+      <details>
+        <summary>Can I see designs before starting? <span class="pm">+</span></summary>
+        <p>Yes. Layouts, palettes, materials and 3D visualizations are shared during the concept stage, so you can see the scheme before we build.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INQUIRY ================= -->
+<section id="inquiry">
+  <div class="wrap inq-grid">
+    <div class="inq-info rv">
+      <div class="mono eyebrow">Projects Inquiry</div>
+      <div class="sec-head"><h2>Get a <em class="gold">Free Quote.</em></h2></div>
+      <p>Tell us a little about your home. We'll come back with next steps and a clear range for design, furniture, and execution.</p>
+      <dl>
+        <div><dt class="mono">Email</dt><dd><a href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></dd></div>
+        <div><dt class="mono">Phone</dt><dd><a href="tel:+919108001595">+91 91080 01595</a></dd></div>
+        <div><dt class="mono">Studio</dt><dd style="font-size:16px;line-height:1.5">484, 19th Main Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041</dd></div>
+      </dl>
+    </div>
+    <form id="quoteForm" class="rv">
+      <div class="field"><label class="mono" for="fName">Name</label><input id="fName" required /></div>
+      <div class="field"><label class="mono" for="fPhone">Phone</label><input id="fPhone" type="tel" required /></div>
+      <div class="field full"><label class="mono" for="fEmail">Email</label><input id="fEmail" type="email" /></div>
+      <div class="field full">
+        <span class="mono" style="color:var(--muted)">Project type</span>
+        <div class="chips">
+          <label><input type="radio" name="ptype" value="New build villa" checked><span>New build villa</span></label>
+          <label><input type="radio" name="ptype" value="Large residence (3BHK+)"><span>Large residence 3BHK+</span></label>
+          <label><input type="radio" name="ptype" value="Luxury vacation home"><span>Vacation home</span></label>
+          <label><input type="radio" name="ptype" value="Boutique hospitality"><span>Hospitality</span></label>
+          <label><input type="radio" name="ptype" value="Boutique retail"><span>Retail</span></label>
+        </div>
+      </div>
+      <div class="field full"><label class="mono" for="fMsg">Tell us about the space</label><textarea id="fMsg" placeholder="Location, size, rooms, timeline…"></textarea></div>
+      <div class="form-foot">
+        <small>Sends via your email app to ligointerior@gmail.com</small>
+        <button type="submit" class="btn-dark">Send inquiry <span class="arr">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <a href="#top" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
+    <a href="#inquiry" class="btn-outline" style="display:inline-block;margin-top:26px;border-color:var(--cream);color:var(--cream)">Get a Quote</a>
+
+    <div class="foot-grid">
+      <div>
+        <h5>Studio</h5>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+      </div>
+      <div>
+        <h5>Home</h5>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="outstory.html">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#works">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">All Services</a></li>
+          <li><a href="#services">Modular Kitchen Design</a></li>
+          <li><a href="#services">Full Home Interiors</a></li>
+          <li><a href="#services">Luxury Bedroom Design</a></li>
+          <li><a href="#services">Wardrobe Design</a></li>
+          <li><a href="#works">Client Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a class="gold-l" href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></li>
+          <li><a href="tel:+919108001595">+91 91080 01595</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base mono">
+      <span>© 2026 Ligo Interiors. All rights reserved.</span>
+      <span>Designed with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="projects.js"></script>
+<script>
+/* ======================================================
+   DATA
+   ====================================================== */
+const IMG = id => `https://images.unsplash.com/${id}?w=900&q=70&auto=format&fit=crop`;
+
+// Testimonials: replace these placeholders with real client words.
+const QUOTES = [
+  {text:"“Add a client testimonial here.”", who:"Client name · Project type"},
+  {text:"“Add a second client testimonial here.”", who:"Client name · Project type"},
+];
+
+/* ======================================================
+   HEADER: menu, active link, ruler depth
+   ====================================================== */
+const body = document.body;
+document.getElementById('burger').onclick = () => body.classList.toggle('menu-open');
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => body.classList.remove('menu-open')));
+
+const depthEl = document.getElementById('depth'), progEl = document.getElementById('progress');
+const navAs = [...document.querySelectorAll('#navLinks a')];
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  progEl.style.width = (p*100) + '%';
+  depthEl.textContent = (p*27).toFixed(2) + ' M';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ======================================================
+   HERO INTRO: zoom through the house's front door into the interior
+   ====================================================== */
+(function intro(){
+  const sec = document.getElementById('intro'), stage = sec.querySelector('.stage');
+  const ext = document.getElementById('ext'), int = document.getElementById('int'), room = document.getElementById('room');
+  const door = document.getElementById('door');
+  const copyA = document.getElementById('copyA'), copyB = document.getElementById('copyB'), cue = document.getElementById('cue'), rooms = document.getElementById('rooms');
+  const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+  const seg = (p,a,b) => clamp((p-a)/(b-a));
+  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const lerp = (a,b,t) => a + (b-a)*t;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let D = null, ticking = false;
+
+  // Door position at scale 1, relative to the stage, and the zoom needed to cover the screen
+  function measure(){
+    ext.style.transform = 'none';
+    const s = stage.getBoundingClientRect(), d = door.getBoundingClientRect();
+    const W = s.width, H = s.height;
+    const l = d.left - s.left, t = d.top - s.top, w = d.width, h = d.height;
+    const cx = l + w/2, cy = t + h*.55;
+    const S = Math.max(cx/(cx-l), (W-cx)/(l+w-cx), cy/(cy-t), (H-cy)/(t+h-cy)) * 1.08;
+    D = {W,H,l,t,w,h,cx,cy,S};
+    ext.style.transformOrigin = `${cx}px ${cy}px`;
+  }
+
+  function render(){
+    ticking = false;
+    if (!D) measure();
+    const {W,H,l,t,w,h,cx,cy,S} = D;
+    const total = sec.offsetHeight - innerHeight;
+    const p = reduce ? 1 : clamp(-sec.getBoundingClientRect().top / total);
+
+    // Zoom (geometric so it feels like steady walking)
+    const k = ease(seg(p, .06, .72));
+    const s = Math.pow(S, k);
+    ext.style.transform = `scale(${s})`;
+
+    // Interior is clipped to the (scaled) door opening
+    const L = cx + (l-cx)*s, T = cy + (t-cy)*s, R = cx + (l+w-cx)*s, B = cy + (t+h-cy)*s;
+    const r = (w*s/2) * (1 - seg(p, .5, .72));
+    int.style.clipPath = `inset(${T}px ${W-R}px ${H-B}px ${L}px round ${r}px ${r}px 0 0)`;
+    int.style.opacity = seg(p, 0, .07);
+    room.style.transform = `scale(${lerp(1.7, 1, ease(seg(p, .06, .95)))})`;
+
+    // Copy
+    const a = 1 - seg(p, 0, .1);
+    copyA.style.opacity = a;
+    copyA.style.pointerEvents = a < .5 ? 'none' : 'auto';
+    copyA.style.marginTop = (-seg(p,0,.1)*40) + 'px';
+    cue.style.opacity = 1 - seg(p, 0, .05);
+    copyB.style.opacity = seg(p, .74, .88);
+    copyB.style.transform = `translateY(${(1-seg(p,.74,.88))*30}px)`;
+    rooms.style.opacity = seg(p, .82, .95);
+
+    // Header: transparent over the hero, light text once inside, solid after
+    const inHero = sec.getBoundingClientRect().bottom > 90;
+    hdr.classList.toggle('h-clear', inHero && !body.classList.contains('menu-open'));
+    hdr.classList.toggle('h-dark', inHero && p > .55 && !body.classList.contains('menu-open'));
+  }
+  const hdr = document.querySelector('header');
+  document.getElementById('burger').addEventListener('click', () => setTimeout(req));
+  const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', req, {passive:true});
+  addEventListener('resize', () => { D = null; req(); });
+  addEventListener('load', () => { D = null; req(); });
+  render();
+})();
+
+/* ======================================================
+   WORKS BY ZONE: sticky zone info, scroll-spy pills, filter
+   Projects come from projects.js (edit them there).
+   ====================================================== */
+(function works(){
+  const U = id => LIGO_IMG(id, 1000);
+  const WZ = LIGO_ZONES.map(z => ({...z, items: LIGO_PROJECTS.filter(p => p.zone === z.id).map(p => ({
+    t:p.title, m:[z.name, p.style, p.location.split(',')[0]].filter(Boolean).join(' · '), img:p.cover, slug:p.slug }))}));
+  const pad = (n,l=2) => String(n).padStart(l,'0');
+  const total = WZ.reduce((a,z) => a + z.items.length, 0);
+  const bar = document.getElementById('worksBar'), host = document.getElementById('worksZones');
+
+  bar.innerHTML = `<button class="wpill on" data-f="all">All works<sup>${pad(total)}</sup></button>` +
+    WZ.map(z => `<button class="wpill" data-f="${z.id}">${z.name}<sup>${pad(z.items.length)}</sup></button>`).join('');
+
+  host.innerHTML = WZ.map(z => `
+    <div class="wzone" id="wz-${z.id}" data-id="${z.id}">
+      <aside class="wz-info">
+        <div class="wz-badge"><b>${z.key}</b><span class="mono">Zone ${z.key}</span></div>
+        <h3>${z.name}</h3>
+        <p class="d">${z.desc}</p>
+        <div class="mono c"><i></i>${pad(z.items.length)} Projects · ${z.street}</div>
+        <div class="wz-scale mono">
+          <div class="ln"></div><span class="lbl">Zone ${z.key}</span>
+          <span class="xy">0000 · 0880</span><span class="dot"></span>
+        </div>
+      </aside>
+      <div class="wz-cards">
+        ${z.items.length ? z.items.map((w,i) => `
+          <a class="wcard" href="project.html?p=${w.slug}">
+            <img src="${U(w.img)}" alt="${w.t} — ${w.m}" loading="lazy" onerror="this.remove()">
+            <span class="tag mono">${z.key}-${pad(i+1)}</span><span class="view mono">View project →</span>
+            <div class="info"><h4>${w.t}</h4><div class="meta mono">${w.m}</div></div>
+          </a>`).join('') : `
+          <div class="wz-empty">
+            <div class="mono">Open invitation</div>
+            <p>Collaborate with us to create thoughtful experiences: from display homes and exhibit stalls, concept stores, installations, and art.</p>
+            <a href="#inquiry" class="btn-dark">Start a project <span class="arr">→</span></a>
+          </div>`}
+      </div>
+    </div>`).join('');
+
+  const zones = [...host.querySelectorAll('.wzone')];
+  const pills = [...bar.querySelectorAll('.wpill')];
+  const sec = document.getElementById('works');
+
+  // Filter (dark pill) — click a zone to show only it, "All works" to show everything
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.wpill'); if (!b) return;
+    const f = b.dataset.f;
+    pills.forEach(p => p.classList.toggle('on', p === b));
+    zones.forEach(z => z.hidden = f !== 'all' && z.dataset.id !== f);
+    const top = sec.getBoundingClientRect().top + scrollY - 99;
+    scrollTo({top, behavior:'smooth'});
+    spy();
+  });
+
+  // Scroll-spy (gold dot on the zone you're in) + moving dot on each zone's scale
+  function spy(){
+    const mid = innerHeight * .45;
+    let cur = null;
+    zones.forEach(z => {
+      if (z.hidden) return;
+      const r = z.getBoundingClientRect();
+      if (r.top < mid && r.bottom > mid) cur = z.dataset.id;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      z.querySelector('.dot').style.left = (p*100) + '%';
+      z.querySelector('.xy').textContent = `${pad(Math.round(p*880),4)} · 0880`;
+    });
+    pills.forEach(p => p.classList.toggle('here', p.dataset.f === cur));
+    const here = cur !== lastCur && pills.find(p => p.dataset.f === cur); lastCur = cur;
+    if (here && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: here.offsetLeft - 20, behavior:'smooth'});
+  }
+  let tk = false, lastCur = null;
+  addEventListener('scroll', () => { if (!tk){ tk = true; requestAnimationFrame(() => { tk = false; spy(); }); } }, {passive:true});
+  spy();
+})();
+
+/* ======================================================
+   TESTIMONIALS
+   ====================================================== */
+let qi = 0;
+const qText = document.getElementById('qText'), qWho = document.getElementById('qWho');
+function showQ(i){
+  qi = (i + QUOTES.length) % QUOTES.length;
+  qText.style.opacity = 0;
+  setTimeout(() => { qText.textContent = QUOTES[qi].text; qWho.textContent = QUOTES[qi].who; qText.style.opacity = 1; }, 200);
+}
+document.getElementById('qPrev').onclick = () => showQ(qi-1);
+document.getElementById('qNext').onclick = () => showQ(qi+1);
+showQ(0);
+
+/* ======================================================
+   FAQ: single open + / − sign
+   ====================================================== */
+const dets = [...document.querySelectorAll('.faq details')];
+function syncPM(){ dets.forEach(d => d.querySelector('.pm').textContent = d.open ? '−' : '+'); }
+dets.forEach(d => d.addEventListener('toggle', () => { if (d.open) dets.forEach(o => { if (o!==d) o.open = false; }); syncPM(); }));
+syncPM();
+
+/* ======================================================
+   INQUIRY FORM -> mailto
+   ====================================================== */
+document.getElementById('quoteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const type = document.querySelector('input[name=ptype]:checked').value;
+  const bodyTxt = `Name: ${v('fName')}\nPhone: ${v('fPhone')}\nEmail: ${v('fEmail')}\nProject type: ${type}\n\n${v('fMsg')}`;
+  location.href = `mailto:ligointerior@gmail.com?subject=${encodeURIComponent('Project inquiry — ' + type)}&body=${encodeURIComponent(bodyTxt)}`;
+});
+
+/* ======================================================
+   STATS count-up + reveal on scroll
+   ====================================================== */
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add('in');
+  en.target.querySelectorAll?.('[data-count]').forEach(el => {
+    const end = +el.dataset.count, pad = 2; let t0;
+    const step = ts => { t0 ??= ts; const k = Math.min((ts-t0)/1400,1);
+      el.textContent = String(Math.round(end*(1-Math.pow(1-k,3)))).padStart(pad,'0'); if (k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  io.unobserve(en.target);
+}), {threshold:.15});
+document.querySelectorAll('.rv, .stats').forEach(el => io.observe(el));
+
+/* ======================================================
+   ISOMETRIC TOWNSHIP (generated SVG)
+   ====================================================== */
+const TOWN_ZONES = {
+  V:{name:"New Build Villas",       short:"Villa Avenue",       color:"#d9a640", text:"Full-scope interiors for new-build villas — planned room by room for light, movement and a calm palette that lasts."},
+  R:{name:"Large Residences",        short:"Residence Row",      color:"#2b2a27", text:"Apartments and penthouses of 3BHK and above, treated as one house from spatial plan to final styling."},
+  H:{name:"Luxury Vacation Homes",   short:"Retreat Lane",       color:"#8fae7a", text:"Experiential homes designed for slow days — proportion, material and finishes chosen to hold up to living."},
+  O:{name:"Boutique Hospitality",    short:"Hospitality Quarter",color:"#b8902f", text:"Boutique hospitality spaces where the brand is felt in every surface, light and detail."},
+  T:{name:"Boutique Retail",         short:"Retail Street",      color:"#9b8b6e", text:"Boutique retail spaces planned around display, movement and a considered customer journey."},
+};
+(function buildTown(){
+  const svg = document.getElementById('town');
+  const NS = 'http://www.w3.org/2000/svg';
+  const S = 34, C = Math.cos(Math.PI/6), Sn = .5, OX = 420, OY = 70;
+  const P = (x,y,z=0) => [OX + (x - y)*C*S, OY + (x + y)*Sn*S - z*S];
+  const pts = a => a.map(p => P(...p).map(n=>n.toFixed(1)).join(',')).join(' ');
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+  const poly = (g, p, fill, stroke='#7d776b', sw=.8) => el('polygon',{points:pts(p),fill,stroke,'stroke-width':sw,'stroke-linejoin':'round'},g);
+  const line = (g,a,b,stroke='#a39c8e',sw=.6) => { const [x1,y1]=P(...a),[x2,y2]=P(...b); el('line',{x1,y1,x2,y2,stroke,'stroke-width':sw},g); };
+
+  const N = 12, ROAD = 6;
+  // ground
+  const ground = el('g',{},svg);
+  poly(ground, [[0,0],[N,0],[N,N],[0,N]], '#e9e5d8', '#cfc8b6', 1);
+  poly(ground, [[ROAD-.5,0],[ROAD+.5,0],[ROAD+.5,N],[ROAD-.5,N]], '#f6f3ec', 'none');
+  poly(ground, [[0,ROAD-.5],[N,ROAD-.5],[N,ROAD+.5],[0,ROAD+.5]], '#f6f3ec', 'none');
+  for (let i=0;i<N;i+=.8){ line(ground,[ROAD,i],[ROAD,i+.35],'#d8cfb8',1.2); line(ground,[i,ROAD],[i+.35,ROAD],'#d8cfb8',1.2); }
+
+  function zoneOf(x,y){
+    if (x<ROAD && y<ROAD) return 'V';
+    if (x>ROAD && y<ROAD) return 'R';
+    if (x<ROAD && y>ROAD) return 'H';
+    return y < ROAD+3 ? 'O' : 'T';
+  }
+
+  // Shapes
+  function box(g,x,y,w,d,h,top='#fbf9f4',left='#f1ede4',right='#e3ddd0'){
+    poly(g,[[x,y+d,0],[x+w,y+d,0],[x+w,y+d,h],[x,y+d,h]],left);
+    poly(g,[[x+w,y,0],[x+w,y+d,0],[x+w,y+d,h],[x+w,y,h]],right);
+    poly(g,[[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h]],top);
+  }
+  function windows(g,x,y,w,d,h,floors){
+    for (let f=0; f<floors; f++){
+      const z0 = .25 + f*(h-.3)/floors, z1 = z0 + (h-.3)/floors*.5;
+      for (let i=.15;i<w-.15;i+=.28) poly(g,[[x+i,y+d,z0],[x+i+.14,y+d,z0],[x+i+.14,y+d,z1],[x+i,y+d,z1]],'#cfd6d6','#8d877b',.5);
+      for (let i=.15;i<d-.15;i+=.28) poly(g,[[x+w,y+i,z0],[x+w,y+i+.14,z0],[x+w,y+i+.14,z1],[x+w,y+i,z1]],'#bfc7c7','#8d877b',.5);
+    }
+  }
+  function hipRoof(g,x,y,w,d,h,r,col='#d9a640',col2='#c48f2c'){
+    const a=[x,y,h],b=[x+w,y,h],c=[x+w,y+d,h],e=[x,y+d,h];
+    const r1=[x+w*.5,y+d*.3,h+r], r2=[x+w*.5,y+d*.7,h+r];
+    poly(g,[a,b,r1],col2); poly(g,[a,r1,r2,e],col2);
+    poly(g,[e,r2,c],col);  poly(g,[b,c,r2,r1],'#e8b85a');
+  }
+  function tree(g,x,y,s=1){
+    const [cx,cy] = P(x,y,0);
+    el('ellipse',{cx,cy:cy+1,rx:7*s,ry:3.5*s,fill:'rgba(0,0,0,.08)'},g);
+    el('line',{x1:cx,y1:cy,x2:cx,y2:cy-10*s,stroke:'#8a7a5f','stroke-width':1.4},g);
+    el('circle',{cx,cy:cy-14*s,r:8*s,fill:'#a9bf8f',stroke:'#7e9468','stroke-width':.8},g);
+    el('circle',{cx:cx-3*s,cy:cy-17*s,r:3.5*s,fill:'#bcd0a3'},g);
+  }
+  function pool(g,x,y){ poly(g,[[x,y,.02],[x+.55,y,.02],[x+.55,y+.35,.02],[x,y+.35,.02]],'#a9d0d6','#7fa9b0',.6); }
+
+  // Central studio (corner of the crossroads)
+  function studio(sg,sx,sy){
+    poly(sg,[[sx,sy,0],[sx+1,sy,0],[sx+1,sy+1,0],[sx,sy+1,0]],'#efe1bd','#b8902f',1);
+    box(sg,sx+.15,sy+.15,.7,.7,1.1,'#2b2a27','#45423c','#3a3833');
+    windows(sg,sx+.15,sy+.15,.7,.7,1.1,2);
+    const [lx,ly] = P(sx+.5,sy+.5,1.6);
+    el('circle',{cx:lx,cy:ly,r:5,fill:'#d9a640'},sg);
+    el('circle',{cx:lx,cy:ly,r:11,fill:'none',stroke:'#d9a640','stroke-width':1}, sg).innerHTML =
+      '<animate attributeName="r" values="6;16;6" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/>';
+  }
+
+  // Build lots
+  const lots = [];
+  for (let x=0;x<N;x++) for (let y=0;y<N;y++){
+    if (x===ROAD || y===ROAD) continue;
+    const z = (x===ROAD-1 && y===ROAD-1) ? 'S' : zoneOf(x+.5,y+.5);
+    lots.push({x,y,z});
+  }
+  lots.sort((a,b) => (a.x+a.y)-(b.x+b.y) || a.x-b.x);
+
+  const groups = {};
+  lots.forEach(({x,y,z}) => {
+    const g = el('g',{class:'b','data-zone':z},svg);
+    (groups[z] ??= []).push(g);
+    if (z==='S'){ studio(g,x,y); return; }
+    const r = rnd();
+    // lot plate
+    poly(g,[[x+.06,y+.06,0],[x+.94,y+.06,0],[x+.94,y+.94,0],[x+.06,y+.94,0]], z==='H'?'#dfe6d2':'#efebe1','#d4ccba',.6);
+    if (z==='V'){
+      if (r<.18){ tree(g,x+.5,y+.5,1.1); return; }
+      box(g,x+.15,y+.2,.7,.6,.55); windows(g,x+.15,y+.2,.7,.6,.55,1);
+      hipRoof(g,x+.1,y+.15,.8,.7,.55,.42);
+      tree(g,x+.12,y+.9,.6);
+    } else if (z==='R'){
+      if (r<.15){ tree(g,x+.5,y+.5,1); tree(g,x+.25,y+.75,.7); return; }
+      const h = 1.2 + rnd()*1.6;
+      box(g,x+.15,y+.15,.7,.7,h); windows(g,x+.15,y+.15,.7,.7,h,Math.round(h*2.2));
+      poly(g,[[x+.15,y+.15,h+.01],[x+.85,y+.15,h+.01],[x+.85,y+.85,h+.01],[x+.15,y+.85,h+.01]],'#efe1bd','#b8902f',.8);
+    } else if (z==='H'){
+      if (r<.35){ tree(g,x+.3,y+.35,.9); tree(g,x+.7,y+.65,1.1); return; }
+      pool(g,x+.4,y+.55);
+      box(g,x+.15,y+.12,.55,.45,.45); windows(g,x+.15,y+.12,.55,.45,.45,1);
+      hipRoof(g,x+.1,y+.07,.65,.55,.45,.35);
+      tree(g,x+.2,y+.85,.7);
+    } else if (z==='O'){
+      if (r<.12){ tree(g,x+.5,y+.5); return; }
+      box(g,x+.1,y+.1,.8,.8,.95); windows(g,x+.1,y+.1,.8,.8,.95,2);
+      poly(g,[[x+.1,y+.1,.95],[x+.9,y+.1,.95],[x+.9,y+.9,.95],[x+.1,y+.9,.95]],'#d9a640','#a17a24',.8);
+      box(g,x+.3,y+.3,.4,.4,1.25,'#e8b85a','#f1ede4','#e3ddd0');
+    } else {
+      box(g,x+.08,y+.15,.84,.7,.5); windows(g,x+.08,y+.15,.84,.7,.5,1);
+      // awning
+      poly(g,[[x+.08,y+.85,.42],[x+.92,y+.85,.42],[x+.92,y+1.0,.3],[x+.08,y+1.0,.3]],'#d9a640','#a17a24',.6);
+      if (r>.6) tree(g,x+.9,y+.1,.55);
+    }
+  });
+
+  // Interaction
+  const plan = document.getElementById('plan');
+  const $ = id => document.getElementById(id);
+  const card = { L:$('zcL'), Z:$('zcZone'), T:$('zcTitle'), X:$('zcText') };
+  const legend = document.getElementById('legend');
+  legend.innerHTML = Object.entries(TOWN_ZONES).map(([k,z]) => `<button data-z="${k}"><i style="background:${z.color}"></i>${z.short}</button>`).join('');
+  function focus(k){
+    plan.classList.toggle('dim', !!k && k!=='S');
+    svg.querySelectorAll('g.b').forEach(g => g.classList.toggle('on', g.dataset.zone===k));
+    legend.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.z===k));
+    if (!k || k==='S'){ card.L.textContent='L'; card.Z.textContent='Studio · Centre'; card.T.textContent='Ligo Interiors Studio';
+      card.X.textContent='Our Jayanagar studio sits at the centre of every project. Pick a district to explore what we build.'; return; }
+    const z = TOWN_ZONES[k];
+    card.L.textContent = k; card.Z.textContent = z.short; card.T.textContent = z.name; card.X.textContent = z.text;
+  }
+  let locked = null;
+  svg.addEventListener('mouseover', e => { const g = e.target.closest('g.b'); if (g && !locked) focus(g.dataset.zone); });
+  svg.addEventListener('mouseleave', () => { if (!locked) focus(null); });
+  svg.addEventListener('click', e => { const g = e.target.closest('g.b'); locked = g && locked!==g.dataset.zone ? g.dataset.zone : null; focus(locked); });
+  legend.addEventListener('mouseover', e => { const b = e.target.closest('button'); if (b && !locked) focus(b.dataset.z); });
+  legend.addEventListener('mouseleave', () => { if (!locked) focus(null); });
+  legend.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; locked = locked===b.dataset.z ? null : b.dataset.z; focus(locked); });
+})();
+</script>
+</body>
+</html>
