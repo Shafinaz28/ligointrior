@@ -1,0 +1,92 @@
+/* Shared by every page: page width, the site header (logo row + boxed scale ruler) and the footer. Loaded after each page's own <style>. */
+:root{
+  --gutter:max(clamp(20px,5.9vw,93px), calc((100vw - 1560px)/2));
+}
+/* One page width: header, hero, every section and the footer share these edges */
+.wrap{max-width:none;padding-left:var(--gutter);padding-right:var(--gutter)}
+.dark .wrap.top{margin:0 var(--gutter);padding-left:0;padding-right:0}
+@media (max-width:760px){ :root{--gutter:20px} }
+@media (min-width:761px){
+  .nav{height:66px;display:grid;grid-template-columns:1fr auto 1fr}
+  .nav .btn-outline{justify-self:end}
+  .nav .logo::after{content:"Jayanagar · Bengaluru";margin-left:16px;font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2)}
+  .nav-links a{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.16em;color:var(--ink)}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav .btn-outline{font-family:var(--sans);font-weight:600;font-size:12.5px;letter-spacing:.14em;border-color:rgba(42,41,38,.4);padding:10px 24px}
+
+  /* the ruler: ten divisions of 3 m, so 0–30 */
+  .ruler{height:44px;border-top:0}
+  .ruler::before{content:"";position:absolute;inset:0 0 auto;height:28px;border:1px solid rgba(42,41,38,.35);border-radius:2px;background:rgba(250,247,241,.45)}
+  .ruler .ticks{inset:1px 1px auto;height:14px;opacity:.7;
+    background-image:linear-gradient(90deg,var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink-2) 1px,transparent 1px);
+    background-size:10% 14px,1% 6px;background-position:0 0;background-repeat:repeat-x}
+  .ruler .nums{top:13px;display:block;height:14px;line-height:14px;font-family:var(--sans);font-feature-settings:"lnum";font-weight:600;font-size:9.5px;color:var(--ink-2)}
+  .ruler .nums span{position:absolute;transform:translateX(-50%)}
+  .ruler .nums span:nth-child(1){display:none}
+  .ruler .nums span:nth-child(2){left:10%}
+  .ruler .nums span:nth-child(3){left:20%}
+  .ruler .nums span:nth-child(4){left:30%}
+  .ruler .nums span:nth-child(5){left:40%}
+  .ruler .nums span:nth-child(6){left:50%}
+  .ruler .nums span:nth-child(7){left:60%}
+  .ruler .nums span:nth-child(8){left:70%}
+  .ruler .nums span:nth-child(9){left:80%}
+  .ruler .nums span:nth-child(10){left:90%}
+  .ruler .meta{top:30px;bottom:auto;line-height:13px;font-family:var(--sans);font-feature-settings:"lnum";font-weight:500;font-size:9.5px;text-transform:uppercase;color:var(--ink-2)}
+  .ruler .meta b{font-weight:600}
+  /* scroll position slides along the ruler like a cursor */
+  .progress{top:1px;bottom:auto;height:26px;min-width:10px;background:rgba(184,144,47,.16);border-right:1px solid var(--gold)}
+}
+@media (min-width:1200px){
+  .ruler::after{content:"Ligo · Made in BLR";position:absolute;right:8px;top:13px;line-height:14px;font-family:var(--sans);font-weight:500;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+}
+@media (max-width:1080px){
+  .nav .logo::after{content:none}
+}
+
+/* Light version, while the header sits over a dark photo or video (homepage hero) */
+header.h-dark .logo img{filter:none}
+header.h-dark .burger span{background:#f6efe2}
+body:has(header.h-dark) .vscroll,body:has(header.h-dark) .vscroll .num{color:#f6efe2}
+body:has(header.h-dark) .vscroll .fill,body:has(header.h-dark) .vscroll .fill::after{background:#f6efe2}
+body:has(header.h-dark) .vscroll .track{background:linear-gradient(rgba(246,239,226,.4),rgba(246,239,226,.4)) center/1px 100% no-repeat,repeating-linear-gradient(transparent 0 18px,rgba(246,239,226,.7) 18px 19px) center/13px 100% no-repeat}
+@media (min-width:761px){
+  header.h-dark .logo::after,header.h-dark .nav-links a,header.h-dark .btn-outline,
+  header.h-dark .ruler .nums,header.h-dark .ruler .meta,header.h-dark .ruler::after{color:#f6efe2}
+  header.h-dark .nav-links a:hover,header.h-dark .nav-links a.active,header.h-dark .ruler .meta b{color:#eebd5c}
+  header.h-dark .btn-outline{border-color:rgba(246,239,226,.6)}
+  header.h-dark .btn-outline:hover{background:#f6efe2;color:var(--ink)}
+  header.h-dark .ruler::before{border-color:rgba(246,239,226,.5);background:rgba(21,19,15,.3)}
+  header.h-dark .ruler .ticks{filter:invert(1)}
+  header.h-dark .progress{background:rgba(238,189,92,.3);border-color:#eebd5c}
+}
+
+/* ---------- Footer (every page) ---------- */
+footer{background:var(--dark-2);color:#d8d1c2;padding:88px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1.7fr .7fr 1.1fr 1.3fr;gap:48px;align-items:start}
+.foot-logo{display:inline-block;margin:-4px 0 0 -5px}  /* cancels the empty margin inside the logo image */
+.foot-logo img{height:64px;width:auto;display:block}
+.foot-tag{margin-top:18px;max-width:38ch;font-size:14.5px;line-height:1.7;color:#a9a294}
+.btn-outline.foot-cta{display:inline-block;margin-top:24px;border-color:var(--cream);color:var(--cream)}
+.btn-outline.foot-cta:hover{background:var(--cream);color:var(--ink)}
+.foot-grid h5{font-family:var(--mono);font-weight:400;font-size:10.5px;line-height:1.6;letter-spacing:.16em;text-transform:uppercase;color:#a09a8c;margin-bottom:18px}
+.foot-grid ul{list-style:none;display:grid;gap:10px;font-size:14px;line-height:1.6}
+.foot-grid address{font-style:normal;font-size:14px;line-height:1.7;color:#bdb6a8;margin-bottom:14px}
+.foot-grid ul a,.foot-legal a{transition:color .2s}
+.foot-grid .gold-l,.foot-grid ul a:hover,.foot-legal a:hover{color:var(--gold-2)}
+.foot-base{display:grid;grid-template-columns:1fr auto 1fr;gap:14px 30px;align-items:center;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#a09a8c}
+.foot-base>:last-child{text-align:right}
+.foot-legal{display:flex;gap:28px;color:#d8d1c2}
+@media (max-width:1080px){
+  .foot-grid{grid-template-columns:1fr 1fr 1.3fr}
+  .foot-brand{grid-column:1/-1}
+  .foot-base{grid-template-columns:1fr auto}
+  .foot-base>:last-child{display:none}
+}
+@media (max-width:760px){
+  footer{padding:64px 0 28px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:40px 24px}
+  .foot-grid>:last-child{grid-column:1/-1}
+  .foot-base{grid-template-columns:1fr;margin-top:44px}
+  .foot-legal{order:-1;flex-wrap:wrap;gap:10px 24px}
+}

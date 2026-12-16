@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — Ligo Interiors</title>
+<meta name="description" content="How Ligo Interiors collects, uses and protects the personal information you share through this website." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f4f0e7; --cream-2:#ece6d9; --paper:#faf7f1;
+    --ink:#2a2926; --ink-2:#55524c; --muted:#8a857b; --line:#d9d2c3;
+    --gold:#b8902f; --gold-2:#d9a640; --gold-soft:#efe1bd;
+    --dark:#2b2a27; --dark-2:#23221f;
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Raleway", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:111px}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{margin:0 auto}  /* page width lives in header.css */
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--muted)}
+  em.gold{font-style:italic;color:var(--gold)}
+  section{padding:110px 0}
+  section[id]{scroll-margin-top:112px}
+  h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.015em;margin-top:18px}
+  .btn-dark{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:13px 24px;font-weight:600;font-size:13.5px;transition:.25s}
+  .btn-dark:hover{background:var(--gold)}
+  .btn-dark .arr{transition:transform .25s}
+  .btn-dark:hover .arr{transform:translateX(4px)}
+  .btn-outline{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:9px 20px;transition:.25s}
+  .btn-outline:hover{background:var(--ink);color:var(--cream)}
+
+  /* ---------- Header (same as home) ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,240,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto;display:block;filter:brightness(0);transition:filter .4s}
+  .nav-links{display:flex;gap:34px}
+  .nav-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:6px 0;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .burger{display:none;width:36px;height:36px;position:relative}
+  .burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:.3s}
+  .burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}
+  .menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+  .menu-open .burger span:nth-child(2){top:18px;transform:rotate(-45deg)}
+  .ruler{position:relative;height:34px;border-top:1px solid var(--line)}
+  .ruler .ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 100%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);background-size:calc(100%/9) 7px, calc(100%/45) 4px;background-repeat:repeat-x}
+  .ruler .nums{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .ruler .meta{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+  .ruler .meta b{color:var(--gold);font-weight:500}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+
+  /* ---------- Contact intro ---------- */
+  .intro{padding:80px 0 60px;border-bottom:1px solid var(--line)}
+  .intro .crumb{color:var(--muted)}
+  .intro .crumb a:hover{color:var(--gold)}
+  .intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.025em;margin:22px 0 18px;max-width:14ch}
+  .intro-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .intro .lede{color:var(--ink-2);max-width:50ch;font-size:15.5px}
+  .quick{display:flex;gap:12px;flex-wrap:wrap}
+  .quick a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:999px;padding:11px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+  .quick a:hover{background:var(--ink);color:var(--cream)}
+  .quick a.wa{border-color:var(--gold);color:var(--gold)}
+  .quick a.wa:hover{background:var(--gold);color:#fff}
+
+  /* ---------- Right-side scroll ruler ---------- */
+  .vscroll{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);pointer-events:none}
+  .vscroll .lbl{writing-mode:vertical-rl;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+  .vscroll .track{position:relative;width:13px;height:190px;
+     background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,
+                repeating-linear-gradient(transparent 0 18px,var(--muted) 18px 19px) center/13px 100% no-repeat}
+  .vscroll .fill{position:absolute;left:50%;top:0;width:1.5px;margin-left:-.75px;height:0;background:var(--ink)}
+  .vscroll .fill::after{content:"";position:absolute;left:50%;bottom:-1px;width:9px;height:1.5px;margin-left:-4.5px;background:var(--ink)}
+  .vscroll .num{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);min-width:2ch;text-align:center}
+  @media (max-width:1240px){ .vscroll{right:8px} }  /* keep clear of the content edge */
+  @media (max-width:760px){ .vscroll{display:none} }
+
+
+  /* ---------- Legal text ---------- */
+  .intro h1{max-width:none}
+  .legal{display:grid;grid-template-columns:240px minmax(0,72ch);gap:80px;align-items:start}
+  .toc{position:sticky;top:140px}
+  .toc ol{list-style:none;margin-top:16px;border-left:1px solid var(--line)}
+  .toc a{display:block;padding:6px 0 6px 16px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .toc a:hover{color:var(--gold)}
+  .doc article{scroll-margin-top:140px;padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+  .doc article:last-child{border:0;margin:0;padding:0}
+  .doc h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;margin-bottom:12px}
+  .doc h2 span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);margin-right:14px;vertical-align:middle}
+  .doc p,.doc li{font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+  .doc p+p,.doc p+ul,.doc ul+p{margin-top:12px}
+  .doc ul{padding-left:20px;display:grid;gap:6px}
+  .doc a{color:#8a6a1c;text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:980px){
+    .legal{grid-template-columns:1fr;gap:44px}
+    .toc{position:static}
+  }
+  @media (max-width:760px){
+    section{padding:70px 0}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .menu-open .nav-links{transform:none}
+    .burger{display:block}
+    .nav .btn-outline{display:none}
+    .ruler .nums span:nth-child(even){visibility:hidden}
+    header .ruler{display:none}
+    body{padding-top:64px}
+    .doc article{scroll-margin-top:84px}
+  }
+</style>
+<link rel="stylesheet" href="header.css" />
+</head>
+<body>
+
+<!-- Right-side scroll ruler -->
+<div class="vscroll" aria-hidden="true">
+  <span class="lbl">Scroll</span>
+  <div class="track"><div class="fill" id="vsFill"></div></div>
+  <span class="num" id="vsNum">0</span>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="outstory.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html#write" class="btn-outline">Get Free Quote</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="wrap">
+    <div class="ruler">
+      <div class="ticks"></div>
+      <div class="nums"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span><span>27</span></div>
+      <div class="meta"><span>Scale 1:50 · Scroll depth</span><b id="depth">0.00 M</b></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="mono crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Privacy Policy</div>
+    <h1>Privacy <em class="gold">Policy.</em></h1>
+    <div class="intro-row">
+      <p class="lede">This policy explains what information we receive when you use this website or contact us, why we use it, and the choices you have.</p>
+      <span class="mono" style="color:var(--muted)">Last updated · 16 December 2026</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legal">
+    <nav class="toc" aria-label="On this page">
+      <div class="mono eyebrow">On this page</div>
+      <ol>
+        <li><a href="#information-you-share">Information you share</a></li>
+        <li><a href="#how-the-enquiry-form-works">How the enquiry form works</a></li>
+        <li><a href="#how-we-use-it">How we use it</a></li>
+        <li><a href="#cookies-and-other-services">Cookies and other services</a></li>
+        <li><a href="#when-we-share-it">When we share it</a></li>
+        <li><a href="#how-long-we-keep-it">How long we keep it</a></li>
+        <li><a href="#keeping-it-safe">Keeping it safe</a></li>
+        <li><a href="#your-choices-and-rights">Your choices and rights</a></li>
+        <li><a href="#project-photos">Project photos</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+        <li><a href="#contact-us">Contact us</a></li>
+      </ol>
+    </nav>
+    <div class="doc">
+      <article id="information-you-share">
+        <h2><span>01</span>Information you share</h2>
+        <p>When you send an enquiry, we may receive:</p>
+        <ul><li>your name, phone number and email address;</li><li>your project type, location and preferred start time;</li><li>the rooms or spaces you want designed;</li><li>anything else you write in your message.</li></ul>
+        <p>If you call, email or message us on WhatsApp, we also receive the details you share there.</p>
+      </article>
+      <article id="how-the-enquiry-form-works">
+        <h2><span>02</span>How the enquiry form works</h2>
+        <p>Our enquiry form opens your own email app with your details filled in. Nothing reaches us until you press send in that app. This website does not keep a copy of what you type into the form.</p>
+      </article>
+      <article id="how-we-use-it">
+        <h2><span>03</span>How we use it</h2>
+        <p>We use your information to:</p>
+        <ul><li>reply to your enquiry and arrange consultations or site visits;</li><li>prepare designs, estimates and quotations;</li><li>carry out and support your project;</li><li>keep records the law requires.</li></ul>
+        <p>We use it because you chose to share it with us for these purposes, or where the law allows or requires it.</p>
+      </article>
+      <article id="cookies-and-other-services">
+        <h2><span>04</span>Cookies and other services</h2>
+        <p>We do not set advertising or analytics cookies of our own on this website. Some parts of it load from other companies, which may receive technical details such as your IP address and browser type:</p>
+        <ul><li><strong>Google Fonts</strong>, for the lettering on our pages;</li><li><strong>Google Maps</strong>, for the map on our Contact page, which may set its own cookies;</li><li><strong>Unsplash</strong>, for some of the images.</li></ul>
+        <p>If you use the WhatsApp link, WhatsApp handles your information under its own privacy policy. You can block or delete cookies in your browser settings.</p>
+      </article>
+      <article id="when-we-share-it">
+        <h2><span>05</span>When we share it</h2>
+        <p>We do not sell your personal information. We may share what is needed with:</p>
+        <ul><li>people and suppliers working on your enquiry or project;</li><li>companies that provide our email, phone and messaging services;</li><li>authorities, where the law requires it.</li></ul>
+        <p>Some of these companies may process information outside India.</p>
+      </article>
+      <article id="how-long-we-keep-it">
+        <h2><span>06</span>How long we keep it</h2>
+        <p>We keep your information for as long as we need it to answer your enquiry, complete and support your project, or meet legal, tax and accounting requirements. After that, we delete it.</p>
+      </article>
+      <article id="keeping-it-safe">
+        <h2><span>07</span>Keeping it safe</h2>
+        <p>We take reasonable steps to protect your information from loss, misuse and unauthorised access. No email or online service is completely secure, so please do not send us bank passwords, card details or one-time passwords.</p>
+      </article>
+      <article id="your-choices-and-rights">
+        <h2><span>08</span>Your choices and rights</h2>
+        <p>You can ask us to:</p>
+        <ul><li>tell you what personal information we hold about you;</li><li>correct or update it;</li><li>delete it, unless the law requires us to keep it;</li><li>stop using it, where we rely on your consent.</li></ul>
+        <p>You may have further rights under Indian law, including the Digital Personal Data Protection Act, 2023. To make a request or a complaint, write to <a href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a>.</p>
+      </article>
+      <article id="project-photos">
+        <h2><span>09</span>Project photos</h2>
+        <p>This website shows photographs of projects. If your home or name appears here and you would like it changed or removed, please contact us.</p>
+      </article>
+      <article id="children">
+        <h2><span>10</span>Children</h2>
+        <p>Our services are meant for adults. We do not knowingly collect personal information from anyone under 18 without the consent of a parent or guardian.</p>
+      </article>
+      <article id="changes-to-this-policy">
+        <h2><span>11</span>Changes to this policy</h2>
+        <p>We may update this policy from time to time. The latest version will be on this page, with the date it was last updated.</p>
+      </article>
+      <article id="contact-us">
+        <h2><span>12</span>Contact us</h2>
+        <p>Ligo Interiors<br>484, 19th Main Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041, India</p>
+        <p>Email: <a href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a><br>Phone: <a href="tel:+919108001595">+91 91080 01595</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+        <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
+        <a href="contact.html#write" class="btn-outline foot-cta">Get a Quote</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="outstory.html">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#works">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="index.html#services">All Services</a></li>
+          <li><a href="index.html#services">Modular Kitchen Design</a></li>
+          <li><a href="index.html#services">Full Home Interiors</a></li>
+          <li><a href="index.html#services">Luxury Bedroom Design</a></li>
+          <li><a href="index.html#services">Wardrobe Design</a></li>
+          <li><a href="index.html#works">Client Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Studio &amp; Contact</h5>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+        <ul>
+          <li><a class="gold-l" href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></li>
+          <li><a href="tel:+919108001595">+91 91080 01595</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base mono">
+      <span>© 2026 Ligo Interiors. All rights reserved.</span>
+      <nav class="foot-legal" aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
+      <span>Designed with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const body = document.body;
+document.getElementById('burger').onclick = () => body.classList.toggle('menu-open');
+
+// Ruler: scroll depth
+const depthEl = document.getElementById('depth'), progEl = document.getElementById('progress');
+const vsFill = document.getElementById('vsFill'), vsNum = document.getElementById('vsNum');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  progEl.style.width = (p*100) + '%';
+  depthEl.textContent = (p*30).toFixed(2) + ' M';
+  vsFill.style.height = (p*100) + '%';
+  vsNum.textContent = Math.round(p*100);
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+</script>
+<script src="cursor.js"></script>
+</body>
+</html>

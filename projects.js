@@ -24,7 +24,7 @@ window.LIGO_PROJECTS = [
   {
     "slug": "ashwin-residence",
     "zone": "residential",
-    "title": "Ashwin Residence",
+    "title": "Ashwin",
     "style": "Minimal Luxe",
     "location": "Bengaluru",
     "status": "",
@@ -61,7 +61,7 @@ window.LIGO_PROJECTS = [
   {
     "slug": "pradeep-residence",
     "zone": "residential",
-    "title": "Pradeep Residence",
+    "title": "Pradeep",
     "style": "Contemporary Luxe",
     "location": "Bengaluru",
     "status": "",
@@ -114,7 +114,7 @@ window.LIGO_PROJECTS = [
   {
     "slug": "punit-residence",
     "zone": "residential",
-    "title": "Punit Residence",
+    "title": "Punit",
     "style": "Warm Contemporary",
     "location": "Bengaluru",
     "status": "",
@@ -166,56 +166,39 @@ window.LIGO_PROJECTS = [
     ]
   },
   {
-    slug:"anand-residence", zone:"residential",
-    title:"Anand Residence", style:"Japandi", location:"Bengaluru",
-    status:"", area:"", team:"",
-    lead:"A calm Japandi home where natural textures, low furniture and quiet light set the pace of the day.",
-    body:[
-      "The brief was a home that feels restful the moment you walk in. We worked with a restrained palette of warm timber, linen tones and soft plaster, letting proportion do the work instead of decoration.",
-      "Every piece of joinery was built by our in-house carpenters, so storage disappears into the walls and the rooms stay open and uncluttered."
+    "slug": "vivek-residence",
+    "zone": "residential",
+    "title": "Vivek",
+    "style": "Modern Warmth",
+    "location": "Bengaluru",
+    "status": "",
+    "area": "",
+    "team": "",
+    "lead": "Two bedrooms, two moods: one wrapped in rich wood and cane, the other in soft greys with a deep blue headboard.",
+    "body": [
+      "The first bedroom is built around warm wood. Full-height wardrobes with curved corners and arched cane-detail doors run along one wall, with a floating bed, a compact writing desk and soft blue accents to lighten the palette.",
+      "The second bedroom is quieter. Pale wardrobes with slim dark outlines, a channelled blue headboard and a rounded bedside table keep the room simple, while pale stone-finish floors link the two spaces."
     ],
-    moves:["Warm timber and linen palette throughout","Concealed storage built into the walls","Low, grounded furniture for a calm eye-line","Soft, layered lighting for evenings"],
-    cover:"photo-1600210492486-724fe5c67fb0", before:"",
-    gallery:["photo-1600210492486-724fe5c67fb0","photo-1618221195710-dd6b41faaea6","photo-1616594039964-ae9021a400a0","photo-1595428774223-ef52624120d2","photo-1493809842364-78817add7ffb","photo-1617806118233-18e1de247200","photo-1556911220-bff31c812dba","photo-1505693416388-ac5ce068fe85"]
-  },
-  {
-    slug:"samosaran", zone:"residential",
-    title:"Samosaran", style:"Modern", location:"Chamarajpet, Bengaluru",
-    status:"", area:"", team:"",
-    lead:"A refined modern home that values precision, patience and the pursuit of the best — designed around how the family actually lives.",
-    body:[
-      "Samosaran balances statement materials with everyday ease. Marble, sculpted headboards and fluted surfaces add depth without excess, while an open plan keeps the family connected.",
-      "From manual carpentry to premium Duco and Polycoat finishes, every surface was executed in-house so the finished home matches the drawings exactly."
+    "moves": [
+      "Curved wood wardrobes with arched cane-detail doors",
+      "Floating beds with upholstered headboards",
+      "Compact writing desk with a pegboard above",
+      "Pale wardrobes outlined in slim dark trim"
     ],
-    moves:["Statement marble anchoring the living room","Fluted TV unit with concealed storage","Sculpted headboards in every suite","Open kitchen as the social core of the house"],
-    cover:"photo-1618221195710-dd6b41faaea6", before:"",
-    gallery:["photo-1618221195710-dd6b41faaea6","photo-1600121848594-d8644e57abab","photo-1600607687939-ce8a6c25118c","photo-1616594039964-ae9021a400a0","photo-1617806118233-18e1de247200","photo-1556911220-bff31c812dba","photo-1600566753190-17f0baa2a6c3","photo-1505693416388-ac5ce068fe85","photo-1586023492125-27b2c045efd7"]
-  },
-  {
-    slug:"rakesh-residence", zone:"residential",
-    title:"Rakesh Residence", style:"Teak & Calm", location:"Indiranagar, Bengaluru",
-    status:"", area:"", team:"",
-    lead:"Teak, texture and a quiet palette — a home that feels warm, grounded and built to last.",
-    body:[
-      "Rich teak joinery runs through the house, balanced by soft walls and generous light. The result is a home that feels both crafted and calm.",
-      "Our carpenters built each panel and wardrobe by hand, with finishes applied by our own painters for a consistent, flawless surface."
-    ],
-    moves:["Teak joinery as the common thread","Bedroom with a custom upholstered headboard","Wardrobes built to measure","Warm, indirect lighting in every room"],
-    cover:"photo-1616594039964-ae9021a400a0", before:"",
-    gallery:["photo-1616594039964-ae9021a400a0","photo-1505693416388-ac5ce068fe85","photo-1595428774223-ef52624120d2","photo-1586023492125-27b2c045efd7","photo-1600210492486-724fe5c67fb0","photo-1484154218962-a197022b5858","photo-1616486338812-3dadae4b4ace"]
-  }, 
-  {
-    slug:"porwal-house", zone:"residential",
-    title:"Porwal House", style:"Renovation", location:"VV Puram, Bengaluru",
-    status:"", area:"", team:"",
-    lead:"A thoughtful renovation that kept the soul of the house and gave every room a new clarity.",
-    body:[
-      "We re-planned the layout for light and movement, opened up the living spaces and introduced a calm, lasting palette.",
-      "Execution stayed fully in-house — from structural changes to final styling — so the family had one point of contact throughout."
-    ],
-    moves:["Re-planned layout for light and flow","Living and dining opened into one space","New kitchen with precise joinery","Calm palette that lasts"],
-    cover:"photo-1586023492125-27b2c045efd7", before:"",
-    gallery:["photo-1586023492125-27b2c045efd7","photo-1493809842364-78817add7ffb","photo-1600566753086-00f18fb6b3ea","photo-1617806118233-18e1de247200","photo-1600566753190-17f0baa2a6c3","photo-1616594039964-ae9021a400a0"]
+    "cover": "projects/Vivek/img8.avif",
+    "before": "",
+    "gallery": [
+      "projects/Vivek/img8.avif",
+      "projects/Vivek/img5.avif",
+      "projects/Vivek/img6.avif",
+      "projects/Vivek/img4.avif",
+      "projects/Vivek/image1.avif",
+      "projects/Vivek/img7.avif",
+      "projects/Vivek/img3.avif",
+      "projects/Vivek/img11.avif",
+      "projects/Vivek/image2.avif",
+      "projects/Vivek/img10.avif"
+    ]
   },
 
   /* ---------------- COMMERCIAL ---------------- */
@@ -244,19 +227,6 @@ window.LIGO_PROJECTS = [
     moves:["Counter as the heart of the room","Mixed seating for every kind of visit","Warm timber and soft light","Hard-wearing, easy-care finishes"],
     cover:"photo-1554118811-1e0d58224f24", before:"",
     gallery:["photo-1554118811-1e0d58224f24","photo-1501339847302-ac426a4a7cbb","photo-1559329007-40df8a9345d8","photo-1552566626-52f8b828add9"]
-  },
-  {
-    slug:"nidhi-silver", zone:"commercial",
-    title:"Nidhi Silver", style:"Jewellery store", location:"MG Road, Bengaluru",
-    status:"", area:"", team:"",
-    lead:"A boutique jewellery store where display, light and a considered customer journey let every piece shine.",
-    body:[
-      "We planned the store around how customers browse and buy, with focused display lighting and bespoke cabinetry.",
-      "Precision carpentry and flawless finishes — all in-house — give the space the quality its pieces deserve."
-    ],
-    moves:["Focused display lighting","Bespoke cabinetry and showcases","A clear, considered customer journey","Premium, flawless surfaces"],
-    cover:"photo-1441986300917-64674bd600d8", before:"",
-    gallery:["photo-1441986300917-64674bd600d8","photo-1567521464027-f127ff144326","photo-1555396273-367ea4eb4db5"]
   },
 ];
 

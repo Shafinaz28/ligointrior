@@ -25,7 +25,6 @@
     --serif:"Playfair Display", Georgia, serif;
     --sans:"Raleway", system-ui, sans-serif;
     --mono:"IBM Plex Mono", ui-monospace, monospace;
-    --wrap:1180px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -33,7 +32,7 @@
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .wrap{margin:0 auto}  /* page width lives in header.css */
   .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
   .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
   .eyebrow::before{content:"";width:22px;height:1px;background:var(--muted)}
@@ -43,22 +42,9 @@
 
   /* ---------- Header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,240,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .4s, border-color .4s, backdrop-filter .4s}
-  section[id]{scroll-margin-top:100px}
+  section[id]{scroll-margin-top:112px}
   /* over the hero: transparent */
-  header.h-clear{background:transparent;backdrop-filter:none;border-bottom-color:transparent}
-  header.h-clear .ruler{border-top-color:rgba(138,133,123,.35)}
-  /* once inside the (darker) room: light text */
-  header .logo, header .nav-links a, header .btn-outline, header .ruler .nums, header .ruler .meta span{transition:color .4s, border-color .4s, background .4s}
-  header.h-dark .logo, header.h-dark .btn-outline, header.h-dark .ruler .nums, header.h-dark .ruler .meta span{color:#f6efe2}
-  header.h-dark .logo img{filter:none}
-  header.h-dark .btn-outline{border-color:#f6efe2}
-  header.h-dark .btn-outline:hover{background:#f6efe2;color:var(--ink)}
-  header.h-dark .burger span{background:#f6efe2}
-  header.h-dark .ruler .ticks{filter:brightness(2.2)}
-  @media (min-width:761px){
-    header.h-dark .nav-links a{color:#f6efe2}
-    header.h-dark .nav-links a:hover, header.h-dark .nav-links a.active{color:var(--gold-2)}
-  }
+  body:not(.menu-open) header.h-clear{background:transparent;backdrop-filter:none;border-bottom-color:transparent}
   .menu-open header, header.menu-open{background:var(--cream)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{display:flex;align-items:center}
@@ -87,57 +73,39 @@
   .ruler .meta b{color:var(--gold);font-weight:500}
   .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
 
-  /* ---------- Hero intro: walk into the house (pure SVG) ---------- */
-  .intro{position:relative;height:340vh;padding:0 !important;background:var(--cream)}
-  .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-  .stage .layer{position:absolute;inset:0}
-  .ext{background:linear-gradient(180deg,#f7f2e8 0%,#f1e9d9 55%,#ebe1cc 100%);will-change:transform}
-  .ext::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(184,144,47,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(184,144,47,.07) 1px,transparent 1px);background-size:44px 44px}
-  .ext .sun{position:absolute;right:16vw;top:16vh;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,166,64,.35),rgba(217,166,64,0) 70%)}
-  .ext .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh}
-  .house{position:absolute;right:3vw;bottom:4vh;width:min(56vw,860px);height:auto;overflow:visible}
-  .int{clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
-  .int svg{width:100%;height:100%;display:block;transform-origin:50% 55%}
-  .int::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(30,26,20,0) 45%,rgba(30,26,20,.55) 100%),radial-gradient(ellipse at 50% 45%,rgba(255,220,160,0) 40%,rgba(30,26,20,.35) 100%)}
-  .intro-copy{position:absolute;z-index:3}
-  .intro-copy.a{left:max(32px,calc((100vw - var(--wrap))/2 + 32px));top:50%;transform:translateY(-40%);max-width:min(560px,40vw)}
-  .intro-copy.a h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 24px}
-  .intro-copy.a p{color:var(--ink-2);font-size:15.5px;max-width:440px}
-  .intro-copy.a .acts{display:flex;align-items:center;gap:26px;margin-top:30px;flex-wrap:wrap}
-  .intro-copy.b{left:0;right:0;bottom:12vh;text-align:center;color:#f6efe2;padding:0 24px;opacity:0;pointer-events:none}
-  .intro-copy.b h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,68px);line-height:1.05;margin-top:12px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .intro-copy.b .mono{color:#f0dcae}
-  .intro-copy.b p{margin:12px auto 0;max-width:46ch;color:#eee3cf}
-  .scroll-cue{position:absolute;z-index:3;left:50%;bottom:3.5vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted)}
-  .scroll-cue i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+  /* ---------- Hero: scroll walks you through the front door into the home-tour video ---------- */
+  .hero{position:relative;height:320vh;padding:0;background:#15130f}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#f6efe2}
+  .hero .ext,.hero .tour{position:absolute;inset:0}
+  .hero .ext{will-change:transform}
+  .hero .ext img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:60% 45%}
+  .hero .tour{clip-path:inset(50%);will-change:clip-path}
+  .hero .tour video{width:100%;height:100%;object-fit:cover;display:block}
+  .hero .tour::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,15,.72) 0,rgba(21,19,15,.45) 110px,rgba(21,19,15,0) 230px)}
+  .hero .tour::before{content:"";position:absolute;inset:0;z-index:1;opacity:var(--end,0);background:linear-gradient(0deg,rgba(21,19,15,.85) 0%,rgba(21,19,15,.5) 28%,rgba(21,19,15,0) 58%)}
+  .hero .shade{position:absolute;inset:0;pointer-events:none;background:
+     linear-gradient(180deg,rgba(15,16,24,.6) 0,rgba(15,16,24,0) 200px),
+     linear-gradient(0deg,rgba(15,14,12,.75) 0%,rgba(15,14,12,0) 40%),
+     linear-gradient(90deg,rgba(15,14,18,.78) 0%,rgba(15,14,18,.5) 34%,rgba(15,14,18,0) 58%)}
+  .copy-a{position:absolute;inset:0;z-index:3;padding:126px var(--gutter) 56px;display:flex;flex-direction:column}
+  .hero .loc{color:#e9dfcb;font-family:var(--sans);font-weight:600;font-size:11.5px}
+  .hero h1{margin-top:auto;padding-top:30px;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,82px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .hero h1 span{display:block}
+  .hero em.gold{color:#eebd5c}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 60px;flex-wrap:wrap;margin-top:28px}
+  .hero-row p{max-width:470px;color:#ece3d2;font-size:16.5px;font-weight:500;line-height:1.7}
+  .hero-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .hero .btn-dark{background:var(--gold-2);color:var(--ink)}
+  .hero .btn-dark:hover{background:#f6efe2}
+  .hero .link-mono{font-family:var(--sans);font-weight:600;font-size:11px;color:#f6efe2}
+  .scroll-cue{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#f0dcae;font-family:var(--sans);font-weight:600;white-space:nowrap;pointer-events:none}
+  .scroll-cue i{width:1px;height:30px;background:linear-gradient(#eebd5c,transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
   @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-  .stage .rooms{position:absolute;z-index:3;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;color:#f0dcae;opacity:0}
-  .stage .rooms span{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-  .stage .rooms span::after{content:"";width:18px;height:1px;background:currentColor}
-  .house .glow{animation:flicker 5s ease-in-out infinite}
-  @keyframes flicker{0%,100%{opacity:1}50%{opacity:.86}}
-  @media (max-width:860px){
-    .intro{height:280vh}
-    .intro-copy.a{left:20px;right:20px;top:110px;transform:none;max-width:none}
-    .intro-copy.a h1{font-size:clamp(34px,9vw,48px);margin:14px 0 14px}
-    .intro-copy.a p{font-size:14px}
-    .intro-copy.a .acts{margin-top:18px}
-    .house{right:50%;transform:translateX(50%);width:118vw;bottom:2vh}
-    .stage .rooms{display:none}
-    .ext .sun{right:6vw;top:auto;bottom:30vh}
-  }
-  @media (max-width:860px) and (max-height:760px){ .intro-copy.a p{display:none} }
-  @media (prefers-reduced-motion:reduce){ .intro{height:100vh} }
-
-  /* ---------- Hero ---------- */
-  .hero{position:relative;padding:110px 0 90px;border-bottom:1px solid var(--line);overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:
-     linear-gradient(90deg,rgba(244,240,231,.97) 0%,rgba(244,240,231,.9) 45%,rgba(244,240,231,.72) 100%),
-     url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1800&q=70&auto=format&fit=crop") center/cover;z-index:-1}
-  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:1.04;letter-spacing:-.02em;margin:26px 0 34px;max-width:15ch}
-  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-  .hero p{max-width:440px;color:var(--ink-2);font-size:15.5px}
-  .hero-cta{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .copy-b{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;opacity:0;visibility:hidden}
+  .copy-b .mono{color:#f0dcae;font-family:var(--sans);font-weight:600;font-size:11.5px}
+  .copy-b h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.8vw,82px);line-height:1.05;letter-spacing:-.02em;margin-top:14px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  @media (max-width:1100px){ .scroll-cue{display:none} }
+  @media (prefers-reduced-motion:reduce){ .hero{height:auto} .scroll-cue{display:none} }
   .btn-dark{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:13px 24px;font-weight:600;font-size:13.5px;transition:.25s}
   .btn-dark:hover{background:var(--gold)}
   .btn-dark .arr{transition:transform .25s}
@@ -154,6 +122,7 @@
   .story-copy p{color:var(--ink-2);margin-top:22px;max-width:52ch}
   .story-copy p.lead{font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--ink)}
   .frame{position:relative;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#cbbfa6,#8d7b5d);aspect-ratio:4/5}
+  .story-grid .frame{aspect-ratio:1}
   .frame img{width:100%;height:100%;object-fit:cover}
   .frame .tag{position:absolute;left:16px;top:16px;background:rgba(42,41,38,.55);color:#fff;padding:4px 8px;border-radius:3px;backdrop-filter:blur(4px)}
   .frame .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
@@ -171,10 +140,22 @@
      linear-gradient(var(--paper),var(--paper)) padding-box;overflow:hidden}
   .plan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--cream-2) 1px,transparent 1px),linear-gradient(90deg,var(--cream-2) 1px,transparent 1px);background-size:28px 28px;opacity:.55}
   .plan svg{position:relative;display:block;width:100%;height:auto}
-  .plan .b{transition:opacity .35s, transform .35s;cursor:pointer}
-  .plan.dim .b{opacity:.28}
-  .plan.dim .b.on{opacity:1}
+  .plan .b{transition:transform .35s;cursor:pointer}
+  .plan .b[data-empty]{cursor:default}
   .plan .b.on{transform:translateY(-4px)}
+  .plan .b.pick{filter:drop-shadow(0 4px 5px rgba(42,41,38,.4))}
+  .bpop{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 10px));display:flex;flex-direction:column;align-items:center;gap:3px;
+     background:var(--ink);color:var(--cream);border-radius:6px;padding:9px 16px 10px;white-space:nowrap;text-align:center;
+     box-shadow:0 10px 26px rgba(42,41,38,.25);animation:bpopIn .25s ease}
+  .bpop[hidden]{display:none}
+  .bpop::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+  .bpop .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .bpop b{font-family:var(--serif);font-weight:400;font-size:17px}
+  .bpop .go{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  .bpop::before{content:"";position:absolute;left:0;right:0;top:100%;height:12px}  /* keeps the label open while the cursor moves up to it */
+  a.bpop:hover{background:#000}
+  a.bpop:hover .go{opacity:1;color:var(--gold)}
+  @keyframes bpopIn{from{opacity:0;margin-top:6px}to{opacity:1;margin-top:0}}
   .zone-card{position:absolute;right:18px;top:18px;width:290px;background:rgba(250,247,241,.96);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(42,41,38,.08)}
   .zone-card .z{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--gold);color:var(--gold);border-radius:3px;font-family:var(--mono);font-size:10px;margin-right:8px}
   .zone-card h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 6px}
@@ -186,7 +167,7 @@
 
   /* ---------- Works by zone (scroll through Residential → Commercial → …) ---------- */
   #works{padding:40px 0 60px;background-image:radial-gradient(rgba(138,133,123,.22) 1px,transparent 1px);background-size:22px 22px}
-  .works-bar{position:sticky;top:99px;z-index:20;background:rgba(244,240,231,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .works-bar{position:sticky;top:111px;z-index:20;background:rgba(244,240,231,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .works-bar .wrap{display:flex;align-items:center;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
   .works-bar .wrap::-webkit-scrollbar{display:none}
   .wpill{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:8px 14px;border-radius:999px;transition:color .25s, background .25s;position:relative}
@@ -351,20 +332,20 @@
   .form-foot small{color:var(--muted);font-size:12.5px}
 
   /* ---------- Footer ---------- */
-  footer{background:var(--dark-2);color:#d8d1c2;padding:110px 0 36px}
-  .foot-logo{display:inline-block;margin-bottom:0}
-  .foot-logo img{height:64px;width:auto;display:block}
-  .wordmark{font-family:var(--serif);font-size:clamp(64px,11vw,150px);line-height:.95;letter-spacing:-.03em;color:var(--cream)}
-  .foot-tag{margin-top:16px;max-width:48ch;color:#a9a294}
-  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
-  .foot-grid h5{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8f897d;margin-bottom:16px}
-  .foot-grid ul{list-style:none;display:grid;gap:8px;font-size:14px}
-  .foot-grid a:hover{color:var(--gold-2)}
-  .foot-grid .gold-l{color:var(--gold-2)}
-  .foot-grid address{font-style:normal;font-size:14px;line-height:1.7;color:#bdb6a8}
-  .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#8f897d}
 
   /* reveal */
+  /* ---------- Right-side scroll ruler ---------- */
+  .vscroll{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);pointer-events:none}
+  .vscroll .lbl{writing-mode:vertical-rl;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+  .vscroll .track{position:relative;width:13px;height:190px;
+     background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,
+                repeating-linear-gradient(transparent 0 18px,var(--muted) 18px 19px) center/13px 100% no-repeat}
+  .vscroll .fill{position:absolute;left:50%;top:0;width:1.5px;margin-left:-.75px;height:0;background:var(--ink)}
+  .vscroll .fill::after{content:"";position:absolute;left:50%;bottom:-1px;width:9px;height:1.5px;margin-left:-4.5px;background:var(--ink)}
+  .vscroll .num{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);min-width:2ch;text-align:center}
+  @media (max-width:1240px){ .vscroll{right:8px} }  /* keep clear of the content edge */
+  @media (max-width:760px){ .vscroll{display:none} }
+
   .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
   .rv.in{opacity:1;transform:none}
 
@@ -377,28 +358,41 @@
     .stats{grid-template-columns:1fr 1fr}
     .stat:nth-child(2){border-right:0}
     .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
-    .foot-grid{grid-template-columns:1fr 1fr}
     .zone-card{position:static;width:auto;margin:0 14px 14px}
   }
   @media (max-width:760px){
-    .wrap{padding:0 20px}
     section{padding:80px 0}
-    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(calc(-100% - 70px));transition:transform .35s;z-index:-1}
     .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
     .menu-open .nav-links{transform:none}
     .burger{display:block}
     .nav .btn-outline{display:none}
-    .hero{padding:80px 0 70px}
-    .hero-cta{align-items:flex-start}
+    .hero{height:280vh}
+    .hero .shade{background:linear-gradient(180deg,rgba(15,16,24,.6) 0,rgba(15,16,24,0) 180px),linear-gradient(0deg,rgba(15,14,12,.94) 0%,rgba(15,14,12,.8) 38%,rgba(15,14,12,0) 66%)}
+    .copy-a{padding-top:88px;padding-bottom:36px}
+    .hero-row{margin-top:18px}
+    .hero-row p{font-size:15px;line-height:1.6}
+    .copy-b{bottom:40px}
+
     .cards{grid-template-columns:1fr}
     .process{grid-template-columns:1fr}
     form{grid-template-columns:1fr}
     .quote-box{grid-template-columns:1fr}
     .ruler .nums span:nth-child(even){visibility:hidden}
+    header .ruler{display:none}
+    .works-bar{top:64px}
   }
 </style>
+<link rel="stylesheet" href="header.css" />
 </head>
 <body>
+
+<!-- Right-side scroll ruler -->
+<div class="vscroll" aria-hidden="true">
+  <span class="lbl">Scroll</span>
+  <div class="track"><div class="fill" id="vsFill"></div></div>
+  <span class="num" id="vsNum">0</span>
+</div>
 
 <!-- ================= HEADER ================= -->
 <header id="top">
@@ -422,231 +416,38 @@
   </div>
 </header>
 
-<!-- ================= HERO: STEP INSIDE (scroll animation) ================= -->
-<section class="intro" id="intro" aria-label="Ligo Interiors — step inside">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-label="Step inside a Ligo home">
   <div class="stage">
-
-    <!-- Exterior: illustrated house -->
-    <div class="layer ext" id="ext">
-      <div class="sun"></div>
-      <svg class="hills" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 250 C 220 190 420 220 640 200 S 1100 150 1300 190 S 1520 220 1600 200 V400 H0Z" fill="#e4dac4"/>
-        <path d="M0 320 C 300 290 600 310 900 296 S 1400 280 1600 300 V400 H0Z" fill="#dcd1b8"/>
-        <rect y="372" width="1600" height="28" fill="#d6cab0"/>
-      </svg>
-
-      <svg class="house" id="house" viewBox="0 0 800 580" aria-label="A modern home with a glowing front door">
-        <defs>
-          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fbe3ad"/><stop offset="1" stop-color="#e4a64b"/>
-          </linearGradient>
-          <linearGradient id="glassDim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#d9dfdc"/><stop offset="1" stop-color="#aab6b4"/>
-          </linearGradient>
-          <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#f0b452"/>
-          </linearGradient>
-          <radialGradient id="halo" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#f6c66a" stop-opacity=".55"/><stop offset="1" stop-color="#f6c66a" stop-opacity="0"/>
-          </radialGradient>
-          <pattern id="slats" width="9" height="10" patternUnits="userSpaceOnUse">
-            <rect width="9" height="10" fill="#b48a5a"/><rect width="2" height="10" fill="#9c744a"/>
-          </pattern>
-        </defs>
-        <g stroke="#5f594f" stroke-width="1.4" stroke-linejoin="round">
-          <!-- shadow on ground -->
-          <ellipse cx="400" cy="532" rx="380" ry="14" fill="rgba(60,50,35,.12)" stroke="none"/>
-
-          <!-- LEFT volume with gold pitched roof -->
-          <rect x="70" y="300" width="230" height="226" fill="#fbf8f2"/>
-          <polygon points="56,304 185,188 314,304" fill="#d9a640"/>
-          <polygon points="185,188 314,304 300,304 185,202" fill="#c48f2c" stroke="none"/>
-          <circle cx="185" cy="258" r="19" fill="url(#glass)" class="glow"/>
-          <line x1="166" y1="258" x2="204" y2="258"/><line x1="185" y1="239" x2="185" y2="277"/>
-          <rect x="100" y="352" width="170" height="134" fill="url(#glass)" class="glow"/>
-          <line x1="157" y1="352" x2="157" y2="486"/><line x1="213" y1="352" x2="213" y2="486"/>
-          <line x1="100" y1="420" x2="270" y2="420"/>
-          <!-- pendant silhouette inside -->
-          <line x1="185" y1="352" x2="185" y2="380" stroke-width="1"/><path d="M175 388 a10 8 0 0 1 20 0z" fill="#5f594f" stroke="none"/>
-          <rect x="94" y="486" width="182" height="6" fill="#e9e1d1"/>
-
-          <!-- CENTER volume (two storey, entrance) -->
-          <rect x="300" y="150" width="220" height="376" fill="#f6f1e7"/>
-          <rect x="300" y="150" width="34" height="376" fill="url(#slats)"/>
-          <rect x="486" y="150" width="34" height="376" fill="url(#slats)"/>
-          <rect x="286" y="136" width="248" height="16" fill="#2b2a27"/>
-          <!-- upper glass -->
-          <rect x="350" y="180" width="120" height="150" fill="url(#glass)" class="glow"/>
-          <line x1="390" y1="180" x2="390" y2="330"/><line x1="430" y1="180" x2="430" y2="330"/>
-          <line x1="350" y1="262" x2="470" y2="262"/>
-          <!-- balcony rail -->
-          <rect x="342" y="330" width="136" height="6" fill="#2b2a27"/>
-          <g stroke-width="1"><line x1="350" y1="336" x2="350" y2="358"/><line x1="470" y1="336" x2="470" y2="358"/><line x1="342" y1="358" x2="478" y2="358" stroke-width="2"/></g>
-          <!-- canopy -->
-          <rect x="358" y="388" width="104" height="8" fill="#2b2a27"/>
-          <!-- door halo + arched door -->
-          <ellipse cx="410" cy="470" rx="90" ry="80" fill="url(#halo)" stroke="none" class="glow"/>
-          <path d="M378 526 V448 A32 32 0 0 1 442 448 V526 Z" fill="#c9a35e" stroke="#2b2a27" stroke-width="3"/>
-          <path id="door" d="M382 526 V448 A28 28 0 0 1 438 448 V526 Z" fill="url(#doorGlow)" stroke="none"/>
-          <!-- sconces -->
-          <circle cx="362" cy="440" r="4" fill="#ffd98c" stroke="none"/><circle cx="362" cy="440" r="11" fill="url(#halo)" stroke="none"/>
-          <circle cx="458" cy="440" r="4" fill="#ffd98c" stroke="none"/><circle cx="458" cy="440" r="11" fill="url(#halo)" stroke="none"/>
-
-          <!-- RIGHT volume -->
-          <rect x="520" y="262" width="214" height="264" fill="#fbf8f2"/>
-          <rect x="508" y="250" width="238" height="14" fill="#2b2a27"/>
-          <rect x="548" y="296" width="160" height="48" fill="url(#glassDim)"/>
-          <line x1="601" y1="296" x2="601" y2="344"/><line x1="655" y1="296" x2="655" y2="344"/>
-          <rect x="548" y="380" width="160" height="114" fill="url(#glass)" class="glow"/>
-          <line x1="588" y1="380" x2="588" y2="494"/><line x1="628" y1="380" x2="628" y2="494"/><line x1="668" y1="380" x2="668" y2="494"/>
-          <!-- sofa silhouette -->
-          <path d="M600 494 v-22 h70 v22" fill="none" stroke-width="1"/>
-          <rect x="542" y="494" width="172" height="6" fill="#e9e1d1"/>
-          <!-- planter box on roof -->
-          <rect x="560" y="238" width="60" height="12" fill="#b48a5a"/>
-        </g>
-
-        <!-- steps & path -->
-        <g stroke="#7d766a" stroke-width="1">
-          <rect x="366" y="526" width="88" height="7" fill="#efe8da"/>
-          <rect x="356" y="533" width="108" height="7" fill="#e7dfcd"/>
-          <polygon points="368,540 452,540 500,580 320,580" fill="#ece4d3"/>
-        </g>
-
-        <!-- greenery -->
-        <g stroke="#6f8a5c" stroke-width="1">
-          <circle cx="44" cy="420" r="46" fill="#a9bf8f"/><circle cx="20" cy="460" r="30" fill="#9db384"/>
-          <circle cx="62" cy="380" r="28" fill="#bcd0a3"/>
-          <rect x="40" y="460" width="7" height="68" fill="#8a7a5f" stroke="none"/>
-          <circle cx="770" cy="438" r="38" fill="#a9bf8f"/><circle cx="790" cy="410" r="24" fill="#bcd0a3"/>
-          <rect x="767" y="470" width="6" height="58" fill="#8a7a5f" stroke="none"/>
-          <ellipse cx="330" cy="522" rx="26" ry="14" fill="#9db384"/><ellipse cx="490" cy="522" rx="26" ry="14" fill="#9db384"/>
-          <ellipse cx="120" cy="524" rx="40" ry="12" fill="#a9bf8f"/><ellipse cx="640" cy="524" rx="50" ry="12" fill="#a9bf8f"/>
-          <path d="M600 238 q8 -22 14 0 M572 238 q6 -18 12 0" fill="#9db384"/>
-        </g>
-      </svg>
+    <div class="ext" id="ext"><img src="images/house-exterior.avif" width="2400" height="1600" alt="A home at dusk, its glass front doors glowing" fetchpriority="high" /></div>
+    <div class="shade" id="shade"></div>
+    <div class="tour" id="tour" aria-hidden="true">
+      <video id="tourVideo" src="videos/home-tour.mp4#t=0.9" poster="videos/home-tour-poster.webp" muted loop playsinline preload="none" tabindex="-1"></video>
     </div>
 
-    <!-- Interior: illustrated living room (revealed through the door) -->
-    <div class="layer int" id="int" aria-hidden="true">
-      <svg id="room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8946a"/><stop offset="1" stop-color="#8f6d47"/></linearGradient>
-          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ebdc"/><stop offset="1" stop-color="#e6dbc6"/></linearGradient>
-          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9a0"/><stop offset=".6" stop-color="#f1c27a"/><stop offset="1" stop-color="#b9c79c"/></linearGradient>
-          <radialGradient id="lampG" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient>
-        </defs>
-        <!-- ceiling, walls, floor -->
-        <polygon points="0,0 1600,0 1180,190 420,190" fill="#e7ddca"/>
-        <polygon points="0,0 420,190 420,640 0,900" fill="#ebe2d1"/>
-        <polygon points="1600,0 1180,190 1180,640 1600,900" fill="#e2d6c0"/>
-        <rect x="420" y="190" width="760" height="450" fill="url(#wallG)"/>
-        <polygon points="0,900 1600,900 1180,640 420,640" fill="url(#floorG)"/>
-        <g stroke="#7f6040" stroke-width="1.2" opacity=".45">
-          <line x1="520" y1="640" x2="160" y2="900"/><line x1="620" y1="640" x2="420" y2="900"/><line x1="720" y1="640" x2="660" y2="900"/>
-          <line x1="800" y1="640" x2="800" y2="900"/><line x1="880" y1="640" x2="940" y2="900"/><line x1="980" y1="640" x2="1180" y2="900"/>
-          <line x1="1080" y1="640" x2="1440" y2="900"/>
-        </g>
-        <!-- cove light line -->
-        <polygon points="420,190 1180,190 1172,198 428,198" fill="#ffe2a6" opacity=".8"/>
-
-        <!-- back wall: arched window with garden view -->
-        <path d="M690 600 V330 A110 110 0 0 1 910 330 V600 Z" fill="url(#skyG)" stroke="#5a4a36" stroke-width="6"/>
-        <path d="M690 600 V330 A110 110 0 0 1 910 330 V600" fill="none" stroke="#c9a35e" stroke-width="2"/>
-        <line x1="800" y1="220" x2="800" y2="600" stroke="#5a4a36" stroke-width="3"/>
-        <line x1="690" y1="420" x2="910" y2="420" stroke="#5a4a36" stroke-width="3"/>
-        <ellipse cx="740" cy="560" rx="60" ry="40" fill="#8fae7a" opacity=".8"/><ellipse cx="870" cy="570" rx="70" ry="36" fill="#7e9a6a" opacity=".8"/>
-        <!-- wall panels -->
-        <g fill="none" stroke="#d6c9b0" stroke-width="2">
-          <rect x="460" y="240" width="190" height="360"/><rect x="950" y="240" width="190" height="360"/>
-        </g>
-        <!-- art frames -->
-        <rect x="495" y="300" width="120" height="150" fill="#f8f3ea" stroke="#2b2a27" stroke-width="4"/>
-        <path d="M515 420 q30 -70 55 -20 t35 -40" fill="none" stroke="#b8902f" stroke-width="3"/>
-        <rect x="985" y="300" width="120" height="150" fill="#f8f3ea" stroke="#2b2a27" stroke-width="4"/>
-        <circle cx="1045" cy="370" r="34" fill="#d9a640" opacity=".7"/>
-
-        <!-- right wall: built-in millwork shelves -->
-        <polygon points="1240,170 1460,80 1460,760 1240,690" fill="#a98458" stroke="#6b5132" stroke-width="2"/>
-        <g stroke="#6b5132" stroke-width="2" fill="#c29d6d">
-          <polygon points="1252,250 1448,180 1448,190 1252,260"/>
-          <polygon points="1252,360 1448,305 1448,315 1252,370"/>
-          <polygon points="1252,470 1448,430 1448,440 1252,480"/>
-        </g>
-        <g fill="#efe1bd" stroke="#6b5132" stroke-width="1.5">
-          <rect x="1280" y="215" width="20" height="40"/><rect x="1306" y="222" width="16" height="34"/>
-          <circle cx="1390" cy="285" r="18"/><rect x="1300" y="320" width="60" height="38"/>
-          <rect x="1400" y="400" width="24" height="40"/><path d="M1290 470 q20 -50 40 0z"/>
-        </g>
-        <polygon points="1252,560 1448,540 1448,760 1252,690" fill="#8f6d47" stroke="#6b5132" stroke-width="2"/>
-
-        <!-- left wall: console + plant -->
-        <polygon points="80,560 300,520 300,560 80,610" fill="#2b2a27"/>
-        <polygon points="100,610 120,605 120,700 100,720" fill="#2b2a27"/>
-        <polygon points="270,560 285,556 285,640 270,648" fill="#2b2a27"/>
-        <ellipse cx="170" cy="535" rx="22" ry="8" fill="#d9a640"/>
-        <rect x="155" y="470" width="30" height="66" fill="#efe1bd" stroke="#5a4a36"/>
-        <!-- big plant corner -->
-        <path d="M380 640 l14 -60 h52 l14 60z" fill="#efe1bd" stroke="#5a4a36" stroke-width="2"/>
-        <g fill="#7e9a6a" stroke="#5f7a4e" stroke-width="2">
-          <path d="M420 580 q-90 -60 -70 -170 q40 80 70 170z"/><path d="M420 580 q20 -120 90 -170 q-10 100 -90 170z"/>
-          <path d="M420 580 q-30 -110 -10 -220 q40 90 10 220z" fill="#8fae7a"/>
-        </g>
-
-        <!-- rug -->
-        <polygon points="470,670 1130,670 1330,860 270,860" fill="#efe5d2" stroke="#d6c4a2" stroke-width="3"/>
-        <polygon points="510,690 1090,690 1260,840 340,840" fill="none" stroke="#c9a35e" stroke-width="2" opacity=".7"/>
-
-        <!-- sofa -->
-        <g stroke="#6f6656" stroke-width="2">
-          <rect x="500" y="520" width="600" height="80" rx="26" fill="#efe8dc"/>
-          <rect x="470" y="560" width="70" height="120" rx="26" fill="#f4efe6"/>
-          <rect x="1060" y="560" width="70" height="120" rx="26" fill="#f4efe6"/>
-          <rect x="530" y="590" width="540" height="72" rx="18" fill="#f7f2ea"/>
-          <line x1="800" y1="594" x2="800" y2="660"/>
-          <rect x="560" y="540" width="90" height="62" rx="16" fill="#d9a640"/>
-          <rect x="950" y="540" width="90" height="62" rx="16" fill="#b8a586"/>
-          <rect x="520" y="676" width="12" height="20" fill="#2b2a27"/><rect x="1068" y="676" width="12" height="20" fill="#2b2a27"/>
-        </g>
-        <!-- coffee table -->
-        <ellipse cx="800" cy="770" rx="190" ry="34" fill="#8f6d47" stroke="#5a4a36" stroke-width="2"/>
-        <ellipse cx="800" cy="762" rx="190" ry="34" fill="#c29d6d" stroke="#5a4a36" stroke-width="2"/>
-        <rect x="740" y="730" width="70" height="12" fill="#efe1bd" stroke="#5a4a36"/>
-        <path d="M860 748 q10 -40 22 0z" fill="#7e9a6a"/>
-
-        <!-- pendant lamp -->
-        <line x1="800" y1="0" x2="800" y2="240" stroke="#2b2a27" stroke-width="2"/>
-        <ellipse cx="800" cy="330" rx="260" ry="220" fill="url(#lampG)"/>
-        <path d="M740 280 a60 40 0 0 1 120 0z" fill="#d9a640" stroke="#8c6a20" stroke-width="2"/>
-        <ellipse cx="800" cy="282" rx="22" ry="6" fill="#fff2cf"/>
-
-        <!-- floor lamp right -->
-        <line x1="1160" y1="700" x2="1160" y2="420" stroke="#2b2a27" stroke-width="4"/>
-        <path d="M1120 420 h80 l-18 -60 h-44z" fill="#efe1bd" stroke="#5a4a36" stroke-width="2"/>
-        <ellipse cx="1160" cy="430" rx="110" ry="80" fill="url(#lampG)"/>
-        <ellipse cx="1160" cy="702" rx="30" ry="6" fill="#2b2a27"/>
-      </svg>
-    </div>
-
-    <!-- Hero copy (fades as you walk in) -->
-    <div class="intro-copy a" id="copyA">
-      <div class="mono eyebrow">Interior Design Studio · Jayanagar, Bengaluru</div>
-      <h1>Luxury Interiors Shaped by <em class="gold">Clarity</em> and Intention</h1>
-      <p>We design new-build villas, large residences, and experiential homes for clients who value thoughtful planning, refined aesthetics, and a calm, structured process — from vision to completion.</p>
-      <div class="acts">
-        <a href="#inquiry" class="btn-dark">Start the conversation <span class="arr">→</span></a>
-        <a href="#what" class="link-mono">Walk the masterplan ↓</a>
+    <div class="copy-a" id="copyA">
+      <div class="mono loc">Interior Design Studio · Jayanagar, Bengaluru</div>
+      <h1><span>Luxury Interiors</span> <span>Shaped by <em class="gold">Clarity</em></span> <span>and Intention.</span></h1>
+      <div class="hero-row">
+        <p>We design new-build villas, large residences, and experiential homes for clients who value thoughtful planning, refined aesthetics, and a calm, structured process.</p>
+        <div class="hero-cta">
+          <a href="contact.html" class="btn-dark">Start a project <span class="arr">→</span></a>
+          <a href="#what" class="link-mono">Visit the township ↓</a>
+        </div>
       </div>
     </div>
-
-    <!-- Inside copy -->
-    <div class="intro-copy b" id="copyB">
-      <div class="mono">Welcome inside</div>
-      <h2>A quieter kind of <em style="font-style:italic;color:var(--gold-2)">luxury.</em></h2>
-      <p>Proportion, material, and a calm palette that lasts.</p>
-    </div>
-    <div class="rooms mono" id="rooms"><span>Living room</span><span>Kitchen</span><span>Dining</span><span>Bedroom</span><span>Wardrobe</span></div>
     <div class="scroll-cue mono" id="cue">Scroll to step inside<i></i></div>
+
+    <div class="copy-b" id="copyB">
+      <div>
+        <div class="mono">Welcome inside · Punit</div>
+        <h2>A quieter kind of <em class="gold">luxury.</em></h2>
+      </div>
+      <div class="hero-cta">
+        <a href="contact.html" class="btn-dark">Start a project <span class="arr">→</span></a>
+        <a href="#works" class="link-mono">See our work ↓</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -682,11 +483,12 @@
         <h2>The Ligo Township.</h2>
         <div class="sub">Five kinds of places, one calm process.</div>
       </div>
-      <div class="mp-hint rv"><i></i><span>Hover or tap any district to see the kind of spaces we work on primarily.</span></div>
+      <div class="mp-hint rv"><i></i><span>Hover any building to meet its client, then click the name to see the project photos.</span></div>
     </div>
 
     <div class="plan rv" id="plan">
       <svg id="town" viewBox="0 0 1000 560" role="img" aria-label="Isometric township illustrating the five project types Ligo Interiors works on"></svg>
+      <a class="bpop" id="bpop" hidden></a>
       <div class="zone-card" id="zoneCard">
         <div class="mono" style="color:var(--muted)"><span class="z" id="zcL">L</span><span id="zcZone">Studio · Centre</span></div>
         <h4 id="zcTitle">Ligo Interiors Studio</h4>
@@ -828,17 +630,14 @@
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
-    <a href="#top" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
-    <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
-    <a href="#inquiry" class="btn-outline" style="display:inline-block;margin-top:26px;border-color:var(--cream);color:var(--cream)">Get a Quote</a>
-
     <div class="foot-grid">
-      <div>
-        <h5>Studio</h5>
-        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+      <div class="foot-brand">
+        <a href="#top" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+        <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
+        <a href="#inquiry" class="btn-outline foot-cta">Get a Quote</a>
       </div>
       <div>
-        <h5>Home</h5>
+        <h5>Explore</h5>
         <ul>
           <li><a href="#top">Home</a></li>
           <li><a href="outstory.html">About</a></li>
@@ -859,7 +658,8 @@
         </ul>
       </div>
       <div>
-        <h5>Contact</h5>
+        <h5>Studio &amp; Contact</h5>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
         <ul>
           <li><a class="gold-l" href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></li>
           <li><a href="tel:+919108001595">+91 91080 01595</a></li>
@@ -868,6 +668,7 @@
     </div>
     <div class="foot-base mono">
       <span>© 2026 Ligo Interiors. All rights reserved.</span>
+      <nav class="foot-legal" aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
       <span>Designed with care.</span>
     </div>
   </div>
@@ -895,81 +696,85 @@ document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click'
 
 const depthEl = document.getElementById('depth'), progEl = document.getElementById('progress');
 const navAs = [...document.querySelectorAll('#navLinks a')];
+const vsFill = document.getElementById('vsFill'), vsNum = document.getElementById('vsNum');
 function onScroll(){
   const max = document.documentElement.scrollHeight - innerHeight;
   const p = max > 0 ? scrollY / max : 0;
   progEl.style.width = (p*100) + '%';
-  depthEl.textContent = (p*27).toFixed(2) + ' M';
+  depthEl.textContent = (p*30).toFixed(2) + ' M';
+  vsFill.style.height = (p*100) + '%';
+  vsNum.textContent = Math.round(p*100);
 }
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
 /* ======================================================
-   HERO INTRO: zoom through the house's front door into the interior
+   HERO: scroll zooms through the front door; the home-tour video plays inside
    ====================================================== */
-(function intro(){
-  const sec = document.getElementById('intro'), stage = sec.querySelector('.stage');
-  const ext = document.getElementById('ext'), int = document.getElementById('int'), room = document.getElementById('room');
-  const door = document.getElementById('door');
-  const copyA = document.getElementById('copyA'), copyB = document.getElementById('copyB'), cue = document.getElementById('cue'), rooms = document.getElementById('rooms');
-  const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+(function hero(){
+  const $ = id => document.getElementById(id);
+  const sec = $('hero'), stage = sec.querySelector('.stage'), hdr = document.querySelector('header');
+  const ext = $('ext'), img = ext.querySelector('img'), tour = $('tour'), video = $('tourVideo');
+  const copyA = $('copyA'), copyB = $('copyB'), cue = $('cue'), shade = $('shade');
+  // Glass doors in house-exterior.avif, as fractions of the photo. Update these if the photo changes.
+  const DOOR = {l:.571, t:.615, r:.628, b:.785}, PHOTO = {w:2400, h:1600};
+  const clamp = v => Math.min(1, Math.max(0, v));
   const seg = (p,a,b) => clamp((p-a)/(b-a));
-  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
-  const lerp = (a,b,t) => a + (b-a)*t;
+  const ease = t => t*t*(3-2*t);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let D = null, ticking = false;
 
-  // Door position at scale 1, relative to the stage, and the zoom needed to cover the screen
+  // Where the doors land on screen (object-fit:cover), and the zoom at which they fill it
   function measure(){
-    ext.style.transform = 'none';
-    const s = stage.getBoundingClientRect(), d = door.getBoundingClientRect();
-    const W = s.width, H = s.height;
-    const l = d.left - s.left, t = d.top - s.top, w = d.width, h = d.height;
-    const cx = l + w/2, cy = t + h*.55;
-    const S = Math.max(cx/(cx-l), (W-cx)/(l+w-cx), cy/(cy-t), (H-cy)/(t+h-cy)) * 1.08;
-    D = {W,H,l,t,w,h,cx,cy,S};
-    ext.style.transformOrigin = `${cx}px ${cy}px`;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const [px,py] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v)/100);
+    const k = Math.max(W/PHOTO.w, H/PHOTO.h), w = PHOTO.w*k, h = PHOTO.h*k, ox = (W-w)*px, oy = (H-h)*py;
+    const l = ox+DOOR.l*w, r = ox+DOOR.r*w, t = oy+DOOR.t*h, b = oy+DOOR.b*h, cx = (l+r)/2, cy = (t+b)/2;
+    const S = Math.max(cx/(cx-l), (W-cx)/(r-cx), cy/(cy-t), (H-cy)/(b-cy)) * 1.02;
+    ext.style.transformOrigin = cx+'px '+cy+'px';
+    D = {W,H,l,r,t,b,cx,cy,S};
   }
 
   function render(){
     ticking = false;
     if (!D) measure();
-    const {W,H,l,t,w,h,cx,cy,S} = D;
-    const total = sec.offsetHeight - innerHeight;
-    const p = reduce ? 1 : clamp(-sec.getBoundingClientRect().top / total);
+    const {W,H,l,r,t,b,cx,cy,S} = D, box = sec.getBoundingClientRect();
+    const p = reduce ? 0 : clamp(-box.top / (sec.offsetHeight - H));
 
-    // Zoom (geometric so it feels like steady walking)
-    const k = ease(seg(p, .06, .72));
-    const s = Math.pow(S, k);
-    ext.style.transform = `scale(${s})`;
+    const s = Math.pow(S, ease(seg(p, .02, .72)));      // geometric, so it feels like steady walking
+    ext.style.transform = 'scale('+s+')';
+    const edge = v => Math.max(0, v)+'px';
+    tour.style.clipPath = 'inset('+[cy+(t-cy)*s, W-(cx+(r-cx)*s), H-(cy+(b-cy)*s), cx+(l-cx)*s].map(edge).join(' ')+')';
+    tour.style.opacity = seg(p, .08, .3);
+    video.style.transform = 'scale('+(1.25 - .25*ease(seg(p, .1, .85)))+')';
 
-    // Interior is clipped to the (scaled) door opening
-    const L = cx + (l-cx)*s, T = cy + (t-cy)*s, R = cx + (l+w-cx)*s, B = cy + (t+h-cy)*s;
-    const r = (w*s/2) * (1 - seg(p, .5, .72));
-    int.style.clipPath = `inset(${T}px ${W-R}px ${H-B}px ${L}px round ${r}px ${r}px 0 0)`;
-    int.style.opacity = seg(p, 0, .07);
-    room.style.transform = `scale(${lerp(1.7, 1, ease(seg(p, .06, .95)))})`;
-
-    // Copy
-    const a = 1 - seg(p, 0, .1);
+    const a = 1 - seg(p, .02, .16), z = seg(p, .74, .88);
+    const leave = seg(box.bottom, H*.45, H*.8);          // fade the closing copy before it meets the header
+    shade.style.opacity = 1 - seg(p, .05, .4)*.6;
     copyA.style.opacity = a;
-    copyA.style.pointerEvents = a < .5 ? 'none' : 'auto';
-    copyA.style.marginTop = (-seg(p,0,.1)*40) + 'px';
-    cue.style.opacity = 1 - seg(p, 0, .05);
-    copyB.style.opacity = seg(p, .74, .88);
-    copyB.style.transform = `translateY(${(1-seg(p,.74,.88))*30}px)`;
-    rooms.style.opacity = seg(p, .82, .95);
+    copyA.style.visibility = a ? 'visible' : 'hidden';
+    copyA.style.transform = 'translateY('+(a-1)*40+'px)';
+    cue.style.opacity = 1 - seg(p, 0, .06);
+    tour.style.setProperty('--end', z);
+    copyB.style.opacity = z*leave;
+    copyB.style.visibility = z*leave ? 'visible' : 'hidden';
+    copyB.style.transform = 'translateY('+(1-z)*30+'px)';
 
-    // Header: transparent over the hero, light text once inside, solid after
-    const inHero = sec.getBoundingClientRect().bottom > 90;
-    hdr.classList.toggle('h-clear', inHero && !body.classList.contains('menu-open'));
-    hdr.classList.toggle('h-dark', inHero && p > .55 && !body.classList.contains('menu-open'));
+    // Only play while someone can see it
+    const show = p > .05 && box.bottom > 0;
+    if (show && video.paused) video.play().catch(() => {});
+    else if (!show && !video.paused) video.pause();
+
+    // Header: light text over the hero, solid once past it
+    const over = box.bottom > hdr.offsetHeight && !body.classList.contains('menu-open');
+    hdr.classList.toggle('h-clear', over);
+    hdr.classList.toggle('h-dark', over);
   }
-  const hdr = document.querySelector('header');
-  document.getElementById('burger').addEventListener('click', () => setTimeout(req));
   const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(render); } };
   addEventListener('scroll', req, {passive:true});
   addEventListener('resize', () => { D = null; req(); });
-  addEventListener('load', () => { D = null; req(); });
+  // Fetch the video only after the page itself has loaded
+  if (!reduce) addEventListener('load', () => { video.preload = 'auto'; });
+  $('burger').addEventListener('click', req);
   render();
 })();
 
@@ -1121,19 +926,35 @@ const TOWN_ZONES = {
   const poly = (g, p, fill, stroke='#7d776b', sw=.8) => el('polygon',{points:pts(p),fill,stroke,'stroke-width':sw,'stroke-linejoin':'round'},g);
   const line = (g,a,b,stroke='#a39c8e',sw=.6) => { const [x1,y1]=P(...a),[x2,y2]=P(...b); el('line',{x1,y1,x2,y2,stroke,'stroke-width':sw},g); };
 
-  const N = 12, ROAD = 6;
-  // ground
+  // Street grid: ring road, side street, main avenue, side street, ring road (same on both axes)
+  const N = 13;
+  const ROADS = [{c:.5,w:1},{c:3.4,w:.8},{c:6.5,w:1.4},{c:9.6,w:.8},{c:12.5,w:1}];
+  const LOTS = [1,2, 3.8,4.8, 7.2,8.2, 10,11];   // lot start positions between the roads
+  // ground: asphalt everywhere, then a raised-looking block for every 2×2 lots
   const ground = el('g',{},svg);
-  poly(ground, [[0,0],[N,0],[N,N],[0,N]], '#e9e5d8', '#cfc8b6', 1);
-  poly(ground, [[ROAD-.5,0],[ROAD+.5,0],[ROAD+.5,N],[ROAD-.5,N]], '#f6f3ec', 'none');
-  poly(ground, [[0,ROAD-.5],[N,ROAD-.5],[N,ROAD+.5],[0,ROAD+.5]], '#f6f3ec', 'none');
-  for (let i=0;i<N;i+=.8){ line(ground,[ROAD,i],[ROAD,i+.35],'#d8cfb8',1.2); line(ground,[i,ROAD],[i+.35,ROAD],'#d8cfb8',1.2); }
+  poly(ground, [[0,0],[N,0],[N,N],[0,N]], '#bdb8ad', '#9f998c', 1.2);
+  for (let i=0;i<8;i+=2) for (let j=0;j<8;j+=2){
+    const x=LOTS[i], y=LOTS[j];
+    poly(ground, [[x,y],[x+2,y],[x+2,y+2],[x,y+2]], '#e9e5d8', '#f8f5ee', 1.6);
+  }
+  // lane markings between junctions, zebra crossings around the central crossroads
+  const onRoad = (axis,a,b) => axis ? [b,a] : [a,b];
+  for (let axis=0;axis<2;axis++) ROADS.forEach(r => {
+    for (let k=0;k<4;k++){
+      const a = ROADS[k].c+ROADS[k].w/2+.25, b = ROADS[k+1].c-ROADS[k+1].w/2-.25;
+      for (let t=a;t<b-.1;t+=.36) line(ground, onRoad(axis,t,r.c), onRoad(axis,Math.min(t+.2,b),r.c), r.w>1?'#f3d58e':'#f6f3ec', r.w>1?1.8:1.2);
+    }
+  });
+  for (let axis=0;axis<2;axis++) [5.62,7.22].forEach(a => {
+    for (let t=5.92;t<7.05;t+=.2) poly(ground, [onRoad(axis,a,t),onRoad(axis,a+.16,t),onRoad(axis,a+.16,t+.1),onRoad(axis,a,t+.1)], '#f8f5ee', 'none');
+  });
 
-  function zoneOf(x,y){
-    if (x<ROAD && y<ROAD) return 'V';
-    if (x>ROAD && y<ROAD) return 'R';
-    if (x<ROAD && y>ROAD) return 'H';
-    return y < ROAD+3 ? 'O' : 'T';
+  // i, j = lot column / row (0–7)
+  function zoneOf(i,j){
+    if (i===3 && j===3) return 'S';
+    if (j<4) return i<4 ? 'V' : 'R';
+    if (i<4) return 'H';
+    return j<6 ? 'O' : 'T';
   }
 
   // Shapes
@@ -1177,39 +998,35 @@ const TOWN_ZONES = {
 
   // Build lots
   const lots = [];
-  for (let x=0;x<N;x++) for (let y=0;y<N;y++){
-    if (x===ROAD || y===ROAD) continue;
-    const z = (x===ROAD-1 && y===ROAD-1) ? 'S' : zoneOf(x+.5,y+.5);
-    lots.push({x,y,z});
-  }
+  LOTS.forEach((x,i) => LOTS.forEach((y,j) => lots.push({x,y,z:zoneOf(i,j)})));
   lots.sort((a,b) => (a.x+a.y)-(b.x+b.y) || a.x-b.x);
 
-  const groups = {};
+  const groups = {}, lotEls = [];
   lots.forEach(({x,y,z}) => {
     const g = el('g',{class:'b','data-zone':z},svg);
-    (groups[z] ??= []).push(g);
+    (groups[z] ??= []).push(g); lotEls.push(g);
     if (z==='S'){ studio(g,x,y); return; }
     const r = rnd();
     // lot plate
     poly(g,[[x+.06,y+.06,0],[x+.94,y+.06,0],[x+.94,y+.94,0],[x+.06,y+.94,0]], z==='H'?'#dfe6d2':'#efebe1','#d4ccba',.6);
     if (z==='V'){
-      if (r<.18){ tree(g,x+.5,y+.5,1.1); return; }
+      if (r<.18){ tree(g,x+.5,y+.5,1.1); g.dataset.empty=1; return; }
       box(g,x+.15,y+.2,.7,.6,.55); windows(g,x+.15,y+.2,.7,.6,.55,1);
       hipRoof(g,x+.1,y+.15,.8,.7,.55,.42);
       tree(g,x+.12,y+.9,.6);
     } else if (z==='R'){
-      if (r<.15){ tree(g,x+.5,y+.5,1); tree(g,x+.25,y+.75,.7); return; }
-      const h = 1.2 + rnd()*1.6;
+      if (r<.15){ tree(g,x+.5,y+.5,1); tree(g,x+.25,y+.75,.7); g.dataset.empty=1; return; }
+      const h = x<8 ? .9 + rnd()*.4 : 1.1 + rnd()*.9;   // lower next to the avenue so the road stays visible
       box(g,x+.15,y+.15,.7,.7,h); windows(g,x+.15,y+.15,.7,.7,h,Math.round(h*2.2));
       poly(g,[[x+.15,y+.15,h+.01],[x+.85,y+.15,h+.01],[x+.85,y+.85,h+.01],[x+.15,y+.85,h+.01]],'#efe1bd','#b8902f',.8);
     } else if (z==='H'){
-      if (r<.35){ tree(g,x+.3,y+.35,.9); tree(g,x+.7,y+.65,1.1); return; }
+      if (r<.35){ tree(g,x+.3,y+.35,.9); tree(g,x+.7,y+.65,1.1); g.dataset.empty=1; return; }
       pool(g,x+.4,y+.55);
       box(g,x+.15,y+.12,.55,.45,.45); windows(g,x+.15,y+.12,.55,.45,.45,1);
       hipRoof(g,x+.1,y+.07,.65,.55,.45,.35);
       tree(g,x+.2,y+.85,.7);
     } else if (z==='O'){
-      if (r<.12){ tree(g,x+.5,y+.5); return; }
+      if (r<.12){ tree(g,x+.5,y+.5); g.dataset.empty=1; return; }
       box(g,x+.1,y+.1,.8,.8,.95); windows(g,x+.1,y+.1,.8,.8,.95,2);
       poly(g,[[x+.1,y+.1,.95],[x+.9,y+.1,.95],[x+.9,y+.9,.95],[x+.1,y+.9,.95]],'#d9a640','#a17a24',.8);
       box(g,x+.3,y+.3,.4,.4,1.25,'#e8b85a','#f1ede4','#e3ddd0');
@@ -1223,27 +1040,193 @@ const TOWN_ZONES = {
 
   // Interaction
   const plan = document.getElementById('plan');
+
+  /* ---------- Traffic: cars roam the street grid ----------
+     Cars drive on the left, turn at random, keep their distance and
+     enter a junction one at a time. Change CARS for more / less traffic. */
+  (function traffic(){
+    const CARS = 16, L = .54, W = .26, GAP = .78;
+    const COLORS = [['#d9a640','#b98a2d','#e8b85a'],['#3a3833','#24231f','#4d4a43'],['#f4f1ea','#d5cfc2','#ffffff'],
+                    ['#b5654a','#934e38','#c97a5f'],['#7f9c9f','#647f82','#97b2b5'],['#8fae7a','#728f5f','#a6c291']];
+    const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];
+    const lotDepth = lots.map(l => l.x + l.y + 1);
+
+    // One directed edge per lane
+    const edges = new Map(), locks = {};
+    const key = (i,j,d) => i+','+j+','+d;
+    for (let i=0;i<5;i++) for (let j=0;j<5;j++) DIRS.forEach(([dx,dy],d) => {
+      const i2=i+dx, j2=j+dy;
+      if (i2<0||j2<0||i2>4||j2>4) return;
+      const road = dx ? ROADS[j] : ROADS[i], off = road.w*.24;
+      const from = dx ? ROADS[i] : ROADS[j], to = dx ? ROADS[i2] : ROADS[j2], sg = dx+dy;
+      const a = from.c + sg*(from.w/2+.1), b = to.c - sg*(to.w/2+.32);
+      const lane = road.c + (dx ? -dx : dy)*off;      // left-hand side of the direction of travel
+      edges.set(key(i,j,d), {d, i2, j2, a:dx?[a,lane]:[lane,a], b:dx?[b,lane]:[lane,b], len:Math.abs(b-a), cars:[]});
+    });
+
+    function makeCar(colors){
+      const g = el('g',{'class':'car','pointer-events':'none'},svg);
+      const face = (fill,sw=.5) => el('polygon',{fill,stroke:'#5f5a50','stroke-width':sw,'stroke-linejoin':'round'},g);
+      const shadow = el('polygon',{fill:'rgba(0,0,0,.16)'},g);
+      const prism = (side,dark,top) => ({sides:[side,dark,side,dark].map(c => face(c)), top:face(top)});
+      return {g, shadow, body:prism(colors[0],colors[1],colors[2]), cabin:prism('#59686b','#46545a',colors[2])};
+    }
+    function draw(c){
+      const [x,y] = c.pos, [hx,hy] = c.dir;
+      const at = (u,v) => [x + hx*u - hy*v, y + hy*u + hx*v];
+      const rect = (u0,u1,v) => [at(u0,-v),at(u1,-v),at(u1,v),at(u0,v)];
+      const normals = [[hy,-hx],[hx,hy],[-hy,hx],[-hx,-hy]];
+      const set = (p,r,z0,z1) => {
+        p.sides.forEach((f,i) => {
+          const seen = normals[i][0]+normals[i][1] > .001;
+          f.style.display = seen ? '' : 'none';
+          if (seen){ const a=r[i], b=r[(i+1)%4]; f.setAttribute('points', pts([[...a,z0],[...b,z0],[...b,z1],[...a,z1]])); }
+        });
+        p.top.setAttribute('points', pts(r.map(q => [...q,z1])));
+      };
+      c.shadow.setAttribute('points', pts(rect(-L/2-.04,L/2+.04,W/2+.04)));
+      set(c.body, rect(-L/2,L/2,W/2), .04, .17);
+      set(c.cabin, rect(-L*.34,L*.16,W*.4), .17, .29);
+      // Slot the car between the buildings behind it and the ones in front
+      const depth = x+y; let n = 0;
+      while (n<lotDepth.length && lotDepth[n]<=depth) n++;
+      if (n !== c.slot){ c.slot = n; svg.insertBefore(c.g, lotEls[n] || null); }
+    }
+
+    const all = [...edges.values()], cars = [];
+    for (let n=0;n<CARS;n++){
+      const e = all[(n*37+5) % all.length];
+      const c = Object.assign(makeCar(COLORS[n%COLORS.length]), {edge:e, s:e.len*.45, v:0, max:.85+rnd()*.4, turn:null, hold:null, slot:-1});
+      e.cars.push(c); cars.push(c);
+    }
+
+    function place(c){
+      if (c.turn){
+        const {p0,p1,p2} = c.turn, t = Math.min(c.s/c.turn.len,1), q = 1-t;
+        c.pos = [0,1].map(k => q*q*p0[k] + 2*q*t*p1[k] + t*t*p2[k]);
+        const d = [0,1].map(k => q*(p1[k]-p0[k]) + t*(p2[k]-p1[k])), m = Math.hypot(...d) || 1;
+        c.dir = [d[0]/m, d[1]/m];
+      } else {
+        const e = c.edge, t = c.s/e.len;
+        c.pos = [0,1].map(k => e.a[k] + (e.b[k]-e.a[k])*t);
+        c.dir = DIRS[e.d];
+      }
+    }
+    function step(c,dt){
+      let room = Infinity;
+      if (!c.turn){
+        const e = c.edge, lead = e.cars[e.cars.indexOf(c)-1];
+        if (c.hold && !c.next && c.s > .42){ locks[c.hold] = null; c.hold = null; }
+        if (lead) room = lead.s - GAP - c.s;
+        else if (!c.next){
+          if (e.len - c.s < .7 && !c.hold){
+            // Pick a random way on (no U-turns), then wait for the junction to clear
+            const node = e.i2+','+e.j2;
+            const ways = [0,1,3].map(t => edges.get(key(e.i2,e.j2,(e.d+t)%4))).filter(Boolean);
+            const n = ways[Math.floor(Math.random()*ways.length)], last = n.cars[n.cars.length-1];
+            if (!locks[node] && (!last || last.s > 1.22)){ locks[node] = c; c.hold = node; c.next = n; }
+          }
+          if (!c.next) room = e.len - c.s;
+        }
+      }
+      const want = Math.max(0, Math.min(c.turn && c.turn.bend ? c.max*.75 : c.max, room*3));
+      c.v += Math.max(-4*dt, Math.min(1.6*dt, want - c.v));
+      c.s += Math.max(0, Math.min(c.v*dt, Math.max(room,0)));
+      if (!c.turn && c.next && c.s >= c.edge.len){
+        const e = c.edge, n = c.next, p0 = e.b, p2 = n.a, bend = n.d !== e.d;
+        const p1 = !bend ? [(p0[0]+p2[0])/2,(p0[1]+p2[1])/2] : e.d%2===0 ? [p2[0],p0[1]] : [p0[0],p2[1]];
+        const chord = Math.hypot(p2[0]-p0[0],p2[1]-p0[1]), legs = Math.hypot(p1[0]-p0[0],p1[1]-p0[1]) + Math.hypot(p2[0]-p1[0],p2[1]-p1[1]);
+        c.s -= e.len; c.turn = {p0,p1,p2,bend,len:(2*chord+legs)/3};
+        e.cars.splice(e.cars.indexOf(c),1);
+      } else if (c.turn && c.s >= c.turn.len){
+        c.s -= c.turn.len; c.turn = null; c.edge = c.next; c.next = null; c.edge.cars.push(c);
+      }
+      place(c);
+    }
+    cars.forEach(c => { place(c); draw(c); });
+
+    // Run only while the map is on screen; stay parked if the visitor prefers reduced motion
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, prev = 0;
+    const tick = ts => {
+      const dt = Math.min((ts-prev)/1000, .05); prev = ts;
+      cars.forEach(c => step(c,dt)); cars.forEach(draw);
+      raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !raf){ prev = performance.now(); raf = requestAnimationFrame(tick); }
+      else if (!en.isIntersecting && raf){ cancelAnimationFrame(raf); raf = 0; }
+    }).observe(plan);
+  })();
   const $ = id => document.getElementById(id);
   const card = { L:$('zcL'), Z:$('zcZone'), T:$('zcTitle'), X:$('zcText') };
   const legend = document.getElementById('legend');
   legend.innerHTML = Object.entries(TOWN_ZONES).map(([k,z]) => `<button data-z="${k}"><i style="background:${z.color}"></i>${z.short}</button>`).join('');
-  function focus(k){
-    plan.classList.toggle('dim', !!k && k!=='S');
-    svg.querySelectorAll('g.b').forEach(g => g.classList.toggle('on', g.dataset.zone===k));
+  // lift = raise the whole district (used by the legend buttons only)
+  function focus(k, lift){
+    svg.querySelectorAll('g.b').forEach(g => g.classList.toggle('on', !!lift && g.dataset.zone===k));
     legend.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.z===k));
     if (!k || k==='S'){ card.L.textContent='L'; card.Z.textContent='Studio · Centre'; card.T.textContent='Ligo Interiors Studio';
       card.X.textContent='Our Jayanagar studio sits at the centre of every project. Pick a district to explore what we build.'; return; }
     const z = TOWN_ZONES[k];
     card.L.textContent = k; card.Z.textContent = z.short; card.T.textContent = z.name; card.X.textContent = z.text;
   }
-  let locked = null;
-  svg.addEventListener('mouseover', e => { const g = e.target.closest('g.b'); if (g && !locked) focus(g.dataset.zone); });
-  svg.addEventListener('mouseleave', () => { if (!locked) focus(null); });
-  svg.addEventListener('click', e => { const g = e.target.closest('g.b'); locked = g && locked!==g.dataset.zone ? g.dataset.zone : null; focus(locked); });
-  legend.addEventListener('mouseover', e => { const b = e.target.closest('button'); if (b && !locked) focus(b.dataset.z); });
-  legend.addEventListener('mouseleave', () => { if (!locked) focus(null); });
-  legend.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; locked = locked===b.dataset.z ? null : b.dataset.z; focus(locked); });
+
+  // Give every building a client: residential projects live in Villa / Residence / Retreat,
+  // commercial projects in Hospitality / Retail (zone ids come from projects.js).
+  const PROJ = window.LIGO_PROJECTS || [];
+  const clients = { home: PROJ.filter(p => p.zone !== 'commercial'), work: PROJ.filter(p => p.zone === 'commercial') };
+  const count = { home: 0, work: 0 };
+  svg.querySelectorAll('g.b').forEach(g => {
+    const z = g.dataset.zone;
+    if (z === 'S' || g.dataset.empty) return;
+    const kind = (z === 'O' || z === 'T') ? 'work' : 'home';
+    if (clients[kind].length) g.dataset.p = clients[kind][count[kind]++ % clients[kind].length].slug;
+  });
+
+  const pop = $('bpop');
+  let picked = null;
+  function hidePop(){ pop.hidden = true; if (picked) picked.classList.remove('pick'); picked = null; }
+  function showPop(g){
+    hidePop();
+    const z = g.dataset.zone, proj = PROJ.find(p => p.slug === g.dataset.p);
+    let k, name, go, href;
+    if (z === 'S'){ k = 'Our studio · Jayanagar'; name = 'Ligo Interiors'; go = 'Get in touch →'; href = 'contact.html'; }
+    else if (proj){ k = 'Client · ' + TOWN_ZONES[z].short; name = proj.title; go = 'See photos →'; href = 'project.html?p=' + encodeURIComponent(proj.slug) + '#spaces'; }
+    else { k = TOWN_ZONES[z].name; name = 'Projects coming soon'; go = 'Talk to us →'; href = 'contact.html'; }
+    pop.innerHTML = '<span class="k"></span><b></b><span class="go"></span>';
+    pop.children[0].textContent = k; pop.children[1].textContent = name; pop.children[2].textContent = go;
+    pop.href = href;
+    const r = g.getBoundingClientRect(), pr = plan.getBoundingClientRect();
+    pop.style.left = Math.min(Math.max(r.left + r.width/2 - pr.left, 110), pr.width - 110) + 'px';
+    pop.style.top = Math.max(r.top - pr.top, 70) + 'px';
+    picked = g; g.classList.add('pick');
+    pop.hidden = false;
+  }
+
+  // Hover a building → its client's name; click the name → project photos.
+  // The short delay lets the cursor travel from the building up to the name.
+  let timer = 0;
+  const later = fn => { clearTimeout(timer); timer = setTimeout(fn, 180); };
+  const reset = () => { hidePop(); focus(null); };
+  const meet = g => { clearTimeout(timer); focus(g.dataset.zone); if (g.dataset.empty) hidePop(); else if (g !== picked) showPop(g); };
+  svg.addEventListener('mouseover', e => {
+    const g = e.target.closest('g.b');
+    if (!g) later(reset);
+    else if (g === picked) clearTimeout(timer);
+    else if (picked) later(() => meet(g));
+    else meet(g);
+  });
+  svg.addEventListener('mouseleave', () => later(reset));
+  pop.addEventListener('mouseenter', () => clearTimeout(timer));
+  pop.addEventListener('mouseleave', () => later(reset));
+  svg.addEventListener('click', e => { const g = e.target.closest('g.b'); if (g) meet(g); else { clearTimeout(timer); reset(); } });   // tap on touch screens
+  document.addEventListener('click', e => { if (!plan.contains(e.target)) hidePop(); });
+  window.addEventListener('resize', hidePop);
+  ['mouseover','click'].forEach(t => legend.addEventListener(t, e => { const b = e.target.closest('button'); if (b){ clearTimeout(timer); hidePop(); focus(b.dataset.z, true); } }));
+  legend.addEventListener('mouseleave', () => focus(null));
 })();
 </script>
+<script src="cursor.js"></script>
 </body>
 </html>

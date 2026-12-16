@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Terms &amp; Conditions — Ligo Interiors</title>
+<meta name="description" content="The terms that apply to using the Ligo Interiors website and enquiring about our interior design services." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f4f0e7; --cream-2:#ece6d9; --paper:#faf7f1;
+    --ink:#2a2926; --ink-2:#55524c; --muted:#8a857b; --line:#d9d2c3;
+    --gold:#b8902f; --gold-2:#d9a640; --gold-soft:#efe1bd;
+    --dark:#2b2a27; --dark-2:#23221f;
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Raleway", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:111px}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{margin:0 auto}  /* page width lives in header.css */
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--muted)}
+  em.gold{font-style:italic;color:var(--gold)}
+  section{padding:110px 0}
+  section[id]{scroll-margin-top:112px}
+  h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.015em;margin-top:18px}
+  .btn-dark{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:13px 24px;font-weight:600;font-size:13.5px;transition:.25s}
+  .btn-dark:hover{background:var(--gold)}
+  .btn-dark .arr{transition:transform .25s}
+  .btn-dark:hover .arr{transform:translateX(4px)}
+  .btn-outline{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:9px 20px;transition:.25s}
+  .btn-outline:hover{background:var(--ink);color:var(--cream)}
+
+  /* ---------- Header (same as home) ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,240,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto;display:block;filter:brightness(0);transition:filter .4s}
+  .nav-links{display:flex;gap:34px}
+  .nav-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:6px 0;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .burger{display:none;width:36px;height:36px;position:relative}
+  .burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:.3s}
+  .burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}
+  .menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+  .menu-open .burger span:nth-child(2){top:18px;transform:rotate(-45deg)}
+  .ruler{position:relative;height:34px;border-top:1px solid var(--line)}
+  .ruler .ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 100%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);background-size:calc(100%/9) 7px, calc(100%/45) 4px;background-repeat:repeat-x}
+  .ruler .nums{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .ruler .meta{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+  .ruler .meta b{color:var(--gold);font-weight:500}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+
+  /* ---------- Contact intro ---------- */
+  .intro{padding:80px 0 60px;border-bottom:1px solid var(--line)}
+  .intro .crumb{color:var(--muted)}
+  .intro .crumb a:hover{color:var(--gold)}
+  .intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.025em;margin:22px 0 18px;max-width:14ch}
+  .intro-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .intro .lede{color:var(--ink-2);max-width:50ch;font-size:15.5px}
+  .quick{display:flex;gap:12px;flex-wrap:wrap}
+  .quick a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:999px;padding:11px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+  .quick a:hover{background:var(--ink);color:var(--cream)}
+  .quick a.wa{border-color:var(--gold);color:var(--gold)}
+  .quick a.wa:hover{background:var(--gold);color:#fff}
+
+  /* ---------- Right-side scroll ruler ---------- */
+  .vscroll{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);pointer-events:none}
+  .vscroll .lbl{writing-mode:vertical-rl;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+  .vscroll .track{position:relative;width:13px;height:190px;
+     background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,
+                repeating-linear-gradient(transparent 0 18px,var(--muted) 18px 19px) center/13px 100% no-repeat}
+  .vscroll .fill{position:absolute;left:50%;top:0;width:1.5px;margin-left:-.75px;height:0;background:var(--ink)}
+  .vscroll .fill::after{content:"";position:absolute;left:50%;bottom:-1px;width:9px;height:1.5px;margin-left:-4.5px;background:var(--ink)}
+  .vscroll .num{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);min-width:2ch;text-align:center}
+  @media (max-width:1240px){ .vscroll{right:8px} }  /* keep clear of the content edge */
+  @media (max-width:760px){ .vscroll{display:none} }
+
+
+  /* ---------- Legal text ---------- */
+  .intro h1{max-width:none}
+  .legal{display:grid;grid-template-columns:240px minmax(0,72ch);gap:80px;align-items:start}
+  .toc{position:sticky;top:140px}
+  .toc ol{list-style:none;margin-top:16px;border-left:1px solid var(--line)}
+  .toc a{display:block;padding:6px 0 6px 16px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .toc a:hover{color:var(--gold)}
+  .doc article{scroll-margin-top:140px;padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+  .doc article:last-child{border:0;margin:0;padding:0}
+  .doc h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;margin-bottom:12px}
+  .doc h2 span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);margin-right:14px;vertical-align:middle}
+  .doc p,.doc li{font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+  .doc p+p,.doc p+ul,.doc ul+p{margin-top:12px}
+  .doc ul{padding-left:20px;display:grid;gap:6px}
+  .doc a{color:#8a6a1c;text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:980px){
+    .legal{grid-template-columns:1fr;gap:44px}
+    .toc{position:static}
+  }
+  @media (max-width:760px){
+    section{padding:70px 0}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 20px;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .menu-open .nav-links{transform:none}
+    .burger{display:block}
+    .nav .btn-outline{display:none}
+    .ruler .nums span:nth-child(even){visibility:hidden}
+    header .ruler{display:none}
+    body{padding-top:64px}
+    .doc article{scroll-margin-top:84px}
+  }
+</style>
+<link rel="stylesheet" href="header.css" />
+</head>
+<body>
+
+<!-- Right-side scroll ruler -->
+<div class="vscroll" aria-hidden="true">
+  <span class="lbl">Scroll</span>
+  <div class="track"><div class="fill" id="vsFill"></div></div>
+  <span class="num" id="vsNum">0</span>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="outstory.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html#write" class="btn-outline">Get Free Quote</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="wrap">
+    <div class="ruler">
+      <div class="ticks"></div>
+      <div class="nums"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span><span>27</span></div>
+      <div class="meta"><span>Scale 1:50 · Scroll depth</span><b id="depth">0.00 M</b></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="mono crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Terms &amp; Conditions</div>
+    <h1>Terms &amp; <em class="gold">Conditions.</em></h1>
+    <div class="intro-row">
+      <p class="lede">These terms cover your use of this website and how enquiries, quotes and project agreements with Ligo Interiors work.</p>
+      <span class="mono" style="color:var(--muted)">Last updated · 16 December 2026</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legal">
+    <nav class="toc" aria-label="On this page">
+      <div class="mono eyebrow">On this page</div>
+      <ol>
+        <li><a href="#about-these-terms">About these terms</a></li>
+        <li><a href="#using-this-website">Using this website</a></li>
+        <li><a href="#enquiries-and-quotes">Enquiries and quotes</a></li>
+        <li><a href="#project-agreements">Project agreements</a></li>
+        <li><a href="#photos-and-descriptions">Photos and descriptions</a></li>
+        <li><a href="#design-ownership">Design ownership</a></li>
+        <li><a href="#links-to-other-services">Links to other services</a></li>
+        <li><a href="#our-responsibility">Our responsibility</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#governing-law">Governing law</a></li>
+        <li><a href="#changes-to-these-terms">Changes to these terms</a></li>
+        <li><a href="#contact-us">Contact us</a></li>
+      </ol>
+    </nav>
+    <div class="doc">
+      <article id="about-these-terms">
+        <h2><span>01</span>About these terms</h2>
+        <p>In these terms, “Ligo Interiors”, “we” and “us” mean Ligo Interiors, based in Jayanagar, Bengaluru. “You” means anyone using this website or enquiring about our services.</p>
+        <p>By using this website, you agree to these terms. If you do not agree with them, please do not use the website.</p>
+      </article>
+      <article id="using-this-website">
+        <h2><span>02</span>Using this website</h2>
+        <p>You may browse this website and share links to it for personal, lawful purposes. Please do not:</p>
+        <ul><li>copy or republish our content for commercial use without our written permission;</li><li>try to disrupt, damage or gain unauthorised access to the website;</li><li>send us false, unlawful or harmful material.</li></ul>
+      </article>
+      <article id="enquiries-and-quotes">
+        <h2><span>03</span>Enquiries and quotes</h2>
+        <p>Sending an enquiry does not create a contract or oblige either of us to go ahead with a project.</p>
+        <p>Any price or timeline we share before a site visit and agreed drawings is an estimate. It may change with measurements, materials, site conditions or changes to the scope of work.</p>
+      </article>
+      <article id="project-agreements">
+        <h2><span>04</span>Project agreements</h2>
+        <p>Design and execution work starts only under a written quotation or agreement accepted by both of us. That document sets out the scope, price, taxes, payment stages, timeline, changes, cancellation and any warranty for your project.</p>
+        <p>If it differs from these website terms, the written project agreement applies.</p>
+      </article>
+      <article id="photos-and-descriptions">
+        <h2><span>05</span>Photos and descriptions</h2>
+        <p>Images, drawings and descriptions on this website show design ideas and the kind of work we do. Some images may be illustrative. Colours, textures and finishes can look different on screen and in real materials, so please confirm choices from physical samples.</p>
+      </article>
+      <article id="design-ownership">
+        <h2><span>06</span>Design ownership</h2>
+        <p>The text, logo, graphics, drawings and photographs on this website belong to Ligo Interiors or are used with permission or under licence. Ownership and use of drawings made for your project are covered by your project agreement.</p>
+      </article>
+      <article id="links-to-other-services">
+        <h2><span>07</span>Links to other services</h2>
+        <p>This website links to or uses services run by others, such as Google Maps and WhatsApp. Their own terms apply when you use them, and we are not responsible for their content or availability.</p>
+      </article>
+      <article id="our-responsibility">
+        <h2><span>08</span>Our responsibility</h2>
+        <p>We try to keep this website accurate and available, but we cannot promise that it will always be complete, up to date or free of errors. As far as the law allows, we are not liable for losses that come from relying only on the general information shown here.</p>
+        <p>Nothing in these terms limits rights or responsibilities that cannot be limited by law, including your rights as a consumer.</p>
+      </article>
+      <article id="privacy">
+        <h2><span>09</span>Privacy</h2>
+        <p>Our <a href="privacy.html">Privacy Policy</a> explains how we handle your personal information.</p>
+      </article>
+      <article id="governing-law">
+        <h2><span>10</span>Governing law</h2>
+        <p>These terms are governed by the laws of India. The courts in Bengaluru, Karnataka have jurisdiction over disputes about them, subject to any consumer rights that let you bring a claim elsewhere.</p>
+      </article>
+      <article id="changes-to-these-terms">
+        <h2><span>11</span>Changes to these terms</h2>
+        <p>We may update these terms from time to time. The latest version will be on this page, with the date it was last updated.</p>
+      </article>
+      <article id="contact-us">
+        <h2><span>12</span>Contact us</h2>
+        <p>Ligo Interiors<br>484, 19th Main Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041, India</p>
+        <p>Email: <a href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a><br>Phone: <a href="tel:+919108001595">+91 91080 01595</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="images/logo.avif" alt="Ligo Interiors" /></a>
+        <p class="foot-tag">End-to-end interior design for homes that feel complete — kitchens, suites, living rooms, and full renovations.</p>
+        <a href="contact.html#write" class="btn-outline foot-cta">Get a Quote</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="outstory.html">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#works">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="index.html#services">All Services</a></li>
+          <li><a href="index.html#services">Modular Kitchen Design</a></li>
+          <li><a href="index.html#services">Full Home Interiors</a></li>
+          <li><a href="index.html#services">Luxury Bedroom Design</a></li>
+          <li><a href="index.html#services">Wardrobe Design</a></li>
+          <li><a href="index.html#works">Client Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Studio &amp; Contact</h5>
+        <address>484, 19th Main Rd, 4th T Block East,<br>Pattabhirama Nagar, Jayanagar,<br>Bengaluru, Karnataka 560041, India</address>
+        <ul>
+          <li><a class="gold-l" href="mailto:ligointerior@gmail.com">ligointerior@gmail.com</a></li>
+          <li><a href="tel:+919108001595">+91 91080 01595</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base mono">
+      <span>© 2026 Ligo Interiors. All rights reserved.</span>
+      <nav class="foot-legal" aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
+      <span>Designed with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const body = document.body;
+document.getElementById('burger').onclick = () => body.classList.toggle('menu-open');
+
+// Ruler: scroll depth
+const depthEl = document.getElementById('depth'), progEl = document.getElementById('progress');
+const vsFill = document.getElementById('vsFill'), vsNum = document.getElementById('vsNum');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  progEl.style.width = (p*100) + '%';
+  depthEl.textContent = (p*30).toFixed(2) + ' M';
+  vsFill.style.height = (p*100) + '%';
+  vsNum.textContent = Math.round(p*100);
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+</script>
+<script src="cursor.js"></script>
+</body>
+</html>
