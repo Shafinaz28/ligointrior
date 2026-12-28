@@ -11,6 +11,9 @@
      If left empty, the slider compares a drawing-style version
      of the cover with the finished photo (design → built).
    - Empty spec fields ("") are simply hidden on the page.
+   - also: other zones the project is listed under on the home page,
+     e.g. "also": ["commercial"]. Remove it to show the project in
+     its own zone only.
    ========================================================= */
 window.LIGO_ZONES = [
   {key:"R", id:"residential", name:"Residential", street:"Residential Avenue",
@@ -185,50 +188,236 @@ window.LIGO_PROJECTS = [
       "Compact writing desk with a pegboard above",
       "Pale wardrobes outlined in slim dark trim"
     ],
-    "cover": "projects/Vivek/img8.avif",
+    "cover": "projects/Vivek/vivek-1.avif",
     "before": "",
     "gallery": [
-      "projects/Vivek/img8.avif",
-      "projects/Vivek/img5.avif",
-      "projects/Vivek/img6.avif",
-      "projects/Vivek/img4.avif",
-      "projects/Vivek/image1.avif",
-      "projects/Vivek/img7.avif",
-      "projects/Vivek/img3.avif",
-      "projects/Vivek/img11.avif",
-      "projects/Vivek/image2.avif",
-      "projects/Vivek/img10.avif"
+      "projects/Vivek/vivek-1.avif",
+      "projects/Vivek/vivek-2.avif",
+      "projects/Vivek/vivek-3.avif",
+      "projects/Vivek/vivek-4.avif",
+      "projects/Vivek/vivek-5.avif",
+      "projects/Vivek/vivek-6.avif",
+      "projects/Vivek/vivek-7.avif",
+      "projects/Vivek/vivek-8.avif",
+      "projects/Vivek/vivek-9.avif",
+      "projects/Vivek/vivek-10.avif",
+      "projects/Vivek/vivek-11.avif",
+      "projects/Vivek/vivek-12.avif",
+      "projects/Vivek/vivek-13.avif",
+      "projects/Vivek/vivek-14.avif",
+      "projects/Vivek/vivek-15.avif",
+      "projects/Vivek/vivek-16.avif",
+      "projects/Vivek/vivek-17.avif",
+      "projects/Vivek/vivek-18.avif",
+      "projects/Vivek/vivek-19.avif",
+      "projects/Vivek/vivek-20.avif",
+      "projects/Vivek/vivek-21.avif",
+      "projects/Vivek/vivek-22.avif",
+      "projects/Vivek/vivek-23.avif"
+    ]
+  },
+  {
+    "slug": "hemanth-residence",
+    "zone": "residential",
+    "title": "Hemanth",
+    "style": "Warm Wood & White",
+    "location": "Bengaluru",
+    "status": "",
+    "area": "",
+    "team": "",
+    "lead": "Walnut-toned joinery and crisp white panels, built into every room of this home.",
+    "body": [
+      "Wardrobes, study units and the pooja cabinet mix warm walnut-finish laminate with clean white doors, so the storage feels made for each room.",
+      "In the bedrooms, tall wardrobes frame a panelled bed wall, keeping the rooms tidy and calm."
+    ],
+    "moves": [
+      "Walnut and white wardrobes framing the bed wall",
+      "Pooja unit with a marble-look back panel and drawers",
+      "Study desk with wall cabinets and an open shelf",
+      "Full-height white wardrobes with round handles"
+    ],
+    "cover": "projects/hemanth/hemanth-8.avif",
+    "before": "",
+    "gallery": [
+      "projects/hemanth/hemanth-8.avif",
+      "projects/hemanth/hemanth-9.avif",
+      "projects/hemanth/hemanth-7.avif",
+      "projects/hemanth/hemanth-1.avif",
+      "projects/hemanth/hemanth-2.avif",
+      "projects/hemanth/hemanth-3.avif",
+      "projects/hemanth/hemanth-4.avif",
+      "projects/hemanth/hemanth-5.avif",
+      "projects/hemanth/hemanth-6.avif"
+    ]
+  },
+  {
+    "slug": "pavan-residence",
+    "zone": "residential",
+    "title": "Pavan",
+    "style": "Gloss & Glow",
+    "location": "Bengaluru",
+    "status": "",
+    "area": "",
+    "team": "",
+    "lead": "Glossy surfaces and hidden lighting give this home a soft evening glow.",
+    "body": [
+      "The kitchen is finished in blush gloss with a black countertop, with strip lights running under the cabinets and along the floor. A breakfast counter and a lit glass display face the living area.",
+      "The TV wall pairs marble-look panels with a glowing outline, and the wardrobes add fluted doors, bronze strips and a playful scalloped design."
+    ],
+    "moves": [
+      "Blush gloss kitchen with under-cabinet lighting",
+      "Backlit marble-look TV wall",
+      "Fluted wardrobes with bronze inlay strips",
+      "Scalloped two-tone wardrobe"
+    ],
+    "cover": "projects/pavan/pavan-2.avif",
+    "before": "",
+    "gallery": [
+      "projects/pavan/pavan-2.avif",
+      "projects/pavan/pavan-1.avif",
+      "projects/pavan/pavan-3.avif",
+      "projects/pavan/pavan-4.avif",
+      "projects/pavan/pavan-9.avif",
+      "projects/pavan/pavan-5.avif",
+      "projects/pavan/pavan-6.avif",
+      "projects/pavan/pavan-8.avif",
+      "projects/pavan/pavan-7.avif"
+    ]
+  },
+  {
+    "slug": "prajwal-residence",
+    "zone": "residential",
+    "title": "Prajwal",
+    "style": "Blue Contemporary",
+    "location": "Bengaluru",
+    "status": "",
+    "area": "",
+    "team": "",
+    "lead": "Shades of blue, soft light and clever folding furniture across a bright, modern home.",
+    "body": [
+      "A channelled blue headboard runs the full width of the main bedroom, lit by brass wall lights. The kitchens use blue gloss cabinets with white countertops and strip lighting below.",
+      "In the living area, an arched panel with lit fluting hides a fold-down marble dining table, and a slatted partition with a round painted panel screens the entrance."
+    ],
+    "moves": [
+      "Full-width channelled blue headboard",
+      "Arched wall panel with a fold-down dining table",
+      "Blue gloss kitchens with under-cabinet lighting",
+      "Slatted partition with a round painted panel"
+    ],
+    "cover": "projects/prajwal/prajwal-3.avif",
+    "before": "",
+    "gallery": [
+      "projects/prajwal/prajwal-3.avif",
+      "projects/prajwal/prajwal-1.avif",
+      "projects/prajwal/prajwal-2.avif",
+      "projects/prajwal/prajwal-10.avif",
+      "projects/prajwal/prajwal-11.avif",
+      "projects/prajwal/prajwal-12.avif",
+      "projects/prajwal/prajwal-7.avif",
+      "projects/prajwal/prajwal-8.avif",
+      "projects/prajwal/prajwal-17.avif",
+      "projects/prajwal/prajwal-9.avif",
+      "projects/prajwal/prajwal-15.avif",
+      "projects/prajwal/prajwal-19.avif",
+      "projects/prajwal/prajwal-18.avif",
+      "projects/prajwal/prajwal-20.avif",
+      "projects/prajwal/prajwal-4.avif",
+      "projects/prajwal/prajwal-5.avif",
+      "projects/prajwal/prajwal-6.avif",
+      "projects/prajwal/prajwal-13.avif",
+      "projects/prajwal/prajwal-14.avif",
+      "projects/prajwal/prajwal-16.avif",
+      "projects/prajwal/prajwal-21.avif"
     ]
   },
 
   /* ---------------- COMMERCIAL ---------------- */
   {
-    slug:"oven-tawa-pan", zone:"commercial",
-    title:"Oven Tawa Pan", style:"Fine-dine", location:"Chamarajpet, Bengaluru",
-    status:"", area:"", team:"",
-    lead:"A fine-dining room where warm light, rich materials and careful planning make every table feel special.",
-    body:[
-      "We planned the floor for service flow and atmosphere in equal measure, with layered lighting and bespoke joinery setting the mood.",
-      "All carpentry and finishes were executed by our in-house team, keeping quality consistent across every surface guests touch."
+    "slug": "ouzo",
+    "zone": "commercial",
+    "title": "Ouzo",
+    "style": "Restaurant & Bar",
+    "location": "Bengaluru",
+    "status": "",
+    "area": "",
+    "team": "",
+    "lead": "A bright, relaxed restaurant and bar of cane, marble and handmade macramé, under a hand-drawn botanical ceiling.",
+    "body": [
+      "Cane-backed dining chairs and grey marble tabletops set an easy, Mediterranean mood. One long wall is dressed with wooden half-moons trailing macramé fringe, giving the room warmth and texture.",
+      "Upstairs, a white brick bar with a marble-clad counter sits under an arched navy back-bar, while a black-line botanical mural covers the ceiling overhead."
     ],
-    moves:["Layered, warm lighting for evening service","Bespoke banquettes and joinery","Planned for smooth service flow","Durable, premium surface finishes"],
-    cover:"photo-1517248135467-4c7edcad34c4", before:"",
-    gallery:["photo-1517248135467-4c7edcad34c4","photo-1414235077428-338989a2e8c0","photo-1555396273-367ea4eb4db5","photo-1552566626-52f8b828add9","photo-1559329007-40df8a9345d8"]
+    "moves": [
+      "Macramé and timber half-moon wall art",
+      "Cane-backed chairs with marble tabletops",
+      "Arched navy back-bar on white brick",
+      "Hand-drawn botanical ceiling mural"
+    ],
+    "cover": "projects/ouzo/ouzo-1.avif",
+    "before": "",
+    "gallery": [
+      "projects/ouzo/ouzo-1.avif",
+      "projects/ouzo/ouzo-2.avif",
+      "projects/ouzo/ouzo-3.avif",
+      "projects/ouzo/ouzo-4.avif",
+      "projects/ouzo/ouzo-5.avif",
+      "projects/ouzo/ouzo-6.avif",
+      "projects/ouzo/ouzo-7.avif",
+      "projects/ouzo/ouzo-8.avif",
+      "projects/ouzo/ouzo-9.avif"
+    ]
   },
   {
-    slug:"brewed", zone:"commercial",
-    title:"Brewed", style:"Cafe", location:"Jayanagar, Bengaluru",
-    status:"", area:"", team:"",
-    lead:"A neighbourhood cafe designed to feel like a second living room — relaxed, warm and easy to linger in.",
-    body:[
-      "Natural materials, soft light and a mix of seating make Brewed welcoming at any hour.",
-      "Our carpenters built the counter, shelving and seating in-house, finished to stand up to daily use."
+    "slug": "roastea",
+    "zone": "commercial",
+    "title": "Roastea",
+    "style": "Café & Bakery",
+    "location": "Bengaluru",
+    "status": "",
+    "area": "",
+    "team": "",
+    "lead": "A sunny café and bakery of arches, patterned floors and woven light, with an open-air terrace under a slatted canopy.",
+    "body": [
+      "Inside, soft arches frame the brew bar and the glass-fronted bakery behind it. A marble-topped counter glows from below, and geometric cement tiles and rattan pendants add warmth.",
+      "Outside, a timber-slat pergola throws striped shade across the terrace, set against exposed brick and a bold red arched door."
     ],
-    moves:["Counter as the heart of the room","Mixed seating for every kind of visit","Warm timber and soft light","Hard-wearing, easy-care finishes"],
-    cover:"photo-1554118811-1e0d58224f24", before:"",
-    gallery:["photo-1554118811-1e0d58224f24","photo-1501339847302-ac426a4a7cbb","photo-1559329007-40df8a9345d8","photo-1552566626-52f8b828add9"]
-  },
+    "moves": [
+      "Arched openings onto a see-through bakery",
+      "Backlit marble-top coffee counter",
+      "Geometric cement-tile floor and rattan pendants",
+      "Timber-slat pergola over the open terrace"
+    ],
+    "cover": "projects/roastea/roastea-1.avif",
+    "before": "",
+    "gallery": [
+      "projects/roastea/roastea-1.avif",
+      "projects/roastea/roastea-2.avif",
+      "projects/roastea/roastea-3.avif",
+      "projects/roastea/roastea-4.avif",
+      "projects/roastea/roastea-5.avif",
+      "projects/roastea/roastea-6.avif",
+      "projects/roastea/roastea-7.avif",
+      "projects/roastea/roastea-8.avif",
+      "projects/roastea/roastea-9.avif",
+      "projects/roastea/roastea-10.avif",
+      "projects/roastea/roastea-11.avif",
+      "projects/roastea/roastea-12.avif",
+      "projects/roastea/roastea-13.avif",
+      "projects/roastea/roastea-14.avif",
+      "projects/roastea/roastea-15.avif",
+      "projects/roastea/roastea-16.avif",
+      "projects/roastea/roastea-17.avif",
+      "projects/roastea/roastea-18.avif",
+      "projects/roastea/roastea-19.avif",
+      "projects/roastea/roastea-20.avif",
+      "projects/roastea/roastea-21.avif",
+      "projects/roastea/roastea-22.avif",
+      "projects/roastea/roastea-23.avif"
+    ]
+  }
 ];
+
+/* Helper: is the project listed under this zone? (its own zone, or one in "also") */
+window.LIGO_IN_ZONE = (p, zone) => p.zone === zone || (p.also || []).includes(zone);
 
 /* Helper: photo id or path → URL */
 window.LIGO_IMG = (src, w = 1200) =>
