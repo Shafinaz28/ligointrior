@@ -796,14 +796,7 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
   host.innerHTML = WZ.map(z => `
     <div class="wzone" id="wz-${z.id}" data-id="${z.id}">
       <aside class="wz-info">
-        <div class="wz-badge"><b>${z.key}</b><span class="mono">Zone ${z.key}</span></div>
         <h3>${z.name}</h3>
-        <p class="d">${z.desc}</p>
-        <div class="mono c"><i></i>${pad(z.items.length)} Projects · ${z.street}</div>
-        <div class="wz-scale mono">
-          <div class="ln"></div><span class="lbl">Zone ${z.key}</span>
-          <span class="xy">0000 · 0880</span><span class="dot"></span>
-        </div>
       </aside>
       <div class="wz-cards">
         ${z.items.length ? z.items.map((w,i) => `
@@ -843,9 +836,6 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
       if (z.hidden) return;
       const r = z.getBoundingClientRect();
       if (r.top < mid && r.bottom > mid) cur = z.dataset.id;
-      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-      z.querySelector('.dot').style.left = (p*100) + '%';
-      z.querySelector('.xy').textContent = `${pad(Math.round(p*880),4)} · 0880`;
     });
     pills.forEach(p => p.classList.toggle('here', p.dataset.f === cur));
     const here = cur !== lastCur && pills.find(p => p.dataset.f === cur); lastCur = cur;
@@ -909,11 +899,16 @@ document.querySelectorAll('.rv, .stats').forEach(el => io.observe(el));
    ISOMETRIC TOWNSHIP (generated SVG)
    ====================================================== */
 const TOWN_ZONES = {
-  V:{name:"New Build Villas",       short:"Villa Avenue",       color:"#d9a640", text:"Full-scope interiors for new-build villas — planned room by room for light, movement and a calm palette that lasts."},
-  R:{name:"Large Residences",        short:"Residence Row",      color:"#2b2a27", text:"Apartments and penthouses of 3BHK and above, treated as one house from spatial plan to final styling."},
-  H:{name:"Luxury Vacation Homes",   short:"Retreat Lane",       color:"#8fae7a", text:"Experiential homes designed for slow days — proportion, material and finishes chosen to hold up to living."},
-  O:{name:"Boutique Hospitality",    short:"Hospitality Quarter",color:"#b8902f", text:"Boutique hospitality spaces where the brand is felt in every surface, light and detail."},
-  T:{name:"Boutique Retail",         short:"Retail Street",      color:"#9b8b6e", text:"Boutique retail spaces planned around display, movement and a considered customer journey."},
+  V:{name:"New Build Villas",       short:"Residential", color:"#d9a640", text:"Full-scope interiors for new-build villas — planned room by room for light, movement and a calm palette that lasts."},
+  R:{name:"Large Residences",        short:"Residential", color:"#2b2a27", text:"Apartments and penthouses of 3BHK and above, treated as one house from spatial plan to final styling."},
+  H:{name:"Luxury Vacation Homes",   short:"Residential", color:"#8fae7a", text:"Experiential homes designed for slow days — proportion, material and finishes chosen to hold up to living."},
+  O:{name:"Boutique Hospitality",    short:"Commercial",  color:"#b8902f", text:"Boutique hospitality spaces where the brand is felt in every surface, light and detail."},
+  T:{name:"Boutique Retail",         short:"Commercial",  color:"#9b8b6e", text:"Boutique retail spaces planned around display, movement and a considered customer journey."},
+};
+// Legend groups: each button lifts all of its districts
+const TOWN_GROUPS = {
+  residential:{name:"Residential", zones:"VRH", color:"#2b2a27", text:"Villas, large residences and vacation homes, designed around the people who live in them."},
+  commercial: {name:"Commercial",  zones:"OT",  color:"#b8902f", text:"Boutique hospitality and retail spaces where the brand is felt in every surface, light and detail."},
 };
 (function buildTown(){
   const svg = document.getElementById('town');
@@ -1161,11 +1156,15 @@ const TOWN_ZONES = {
   const $ = id => document.getElementById(id);
   const card = { L:$('zcL'), Z:$('zcZone'), T:$('zcTitle'), X:$('zcText') };
   const legend = document.getElementById('legend');
-  legend.innerHTML = Object.entries(TOWN_ZONES).map(([k,z]) => `<button data-z="${k}"><i style="background:${z.color}"></i>${z.short}</button>`).join('');
-  // lift = raise the whole district (used by the legend buttons only)
+  legend.innerHTML = Object.entries(TOWN_GROUPS).map(([k,z]) => `<button data-z="${k}"><i style="background:${z.color}"></i>${z.name}</button>`).join('');
+  const groupOf = k => Object.keys(TOWN_GROUPS).find(gk => TOWN_GROUPS[gk].zones.includes(k));
+  // lift = raise the whole group of districts (used by the legend buttons only)
   function focus(k, lift){
-    svg.querySelectorAll('g.b').forEach(g => g.classList.toggle('on', !!lift && g.dataset.zone===k));
-    legend.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.z===k));
+    const grp = TOWN_GROUPS[k];
+    svg.querySelectorAll('g.b').forEach(g => g.classList.toggle('on', !!lift && !!grp && grp.zones.includes(g.dataset.zone)));
+    legend.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.z === (grp ? k : groupOf(k))));
+    if (grp){ card.L.textContent = grp.name[0]; card.Z.textContent = grp.zones.length + ' districts'; card.T.textContent = grp.name;
+      card.X.textContent = grp.text; return; }
     if (!k || k==='S'){ card.L.textContent='L'; card.Z.textContent='Studio · Centre'; card.T.textContent='Ligo Interiors Studio';
       card.X.textContent='Our Jayanagar studio sits at the centre of every project. Pick a district to explore what we build.'; return; }
     const z = TOWN_ZONES[k];
